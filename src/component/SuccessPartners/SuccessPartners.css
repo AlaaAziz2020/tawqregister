@@ -1,0 +1,124 @@
+.partners-section {
+  padding: 40px 20px;
+  text-align: center;
+  direction: rtl;
+  background: #fafafa; 
+}
+
+.partners-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 30px; 
+  color: #1d3a77;
+}
+
+.partners-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+  gap: 25px; 
+  padding: 0 20px; 
+  max-width: 1100px;
+  margin: auto; 
+}
+
+.partner-card {
+  background: #fff;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transition: 0.3s ease;
+
+  /* Hover effect */
+  transform: translateY(0); 
+}
+
+.partner-card:hover {
+  transform: translateY(-6px);
+}
+
+.partner-icon {
+  width: 80px;
+  height: 80px;
+  background: #1d3a77;
+  color: #fff;
+  border-radius: 50%; 
+  font-size: 30px; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.partner-card p {
+  font-size: 15px; 
+  font-weight: 600;
+  color: #333;
+}
+
+.partner-logo {
+  width: 120px;
+  height: 120px;
+  margin: auto;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.partner-logo img {
+  max-width: 80%;
+  max-height: 80%;
+  object-fit: contain; 
+}
+
+/* Responsive Breakpoints */
+
+/*  Medium screens (≤992px - tablets, small laptops) */
+@media (max-width: 992px) {
+  .partners-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .partners-title {
+    font-size: 22px; 
+    margin-bottom: 25px; 
+  }
+
+  .partner-card {
+    padding: 20px; 
+  }
+}
+
+/* Small screens (≤576px - mobile devices) */
+@media (max-width: 576px) {
+  .partners-grid {
+    grid-template-columns: 1fr; 
+  }
+
+  .partners-title {
+ font-size: 22px;
+        margin-bottom: 20px;
+        width: 80%;
+  }
+
+  .partner-card {
+    padding: 15px; 
+    border-radius: 12px; 
+  }
+
+  .partner-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 24px; 
+    margin-bottom: 10px;
+  }
+
+  .partner-logo {
+    width: 100px;
+    height: 100px; 
+  }
+
+  .partner-card p {
+    font-size: 14px; 
+  }
+}

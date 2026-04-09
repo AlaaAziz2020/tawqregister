@@ -1,0 +1,23 @@
+.favorites-loader{
+  min-height: 70vh;
+  display:flex;
+  justify-content:flex-start;   /* بدل center */
+  align-items:center;
+  flex-direction:column;
+  padding-top:120px;            /* المسافة من فوق */
+}
+
+.loader-circle {
+  width: 60px;
+  height: 60px;
+  border: 5px solid #f2f2f2;
+  border-top: 5px solid #FF580E;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

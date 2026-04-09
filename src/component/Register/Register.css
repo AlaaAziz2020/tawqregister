@@ -1,0 +1,214 @@
+/* ===== GLOBAL RESET ===== */
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  font-family: 'tajawal', sans-serif;
+}
+
+/* ===== FORM MAIN ===== */
+.registeration .form {
+  width: 50%;
+  max-width: 100%;
+  text-align: right;
+  padding: 5%;
+  margin: 5% auto;
+}
+
+.form label {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* ===== FIELD ===== */
+.field {
+  width: 100%;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== INPUTS (UNIFIED) ===== */
+.form-control {
+  width: 100%;
+  height: 52px;
+  background-color: #fafafa;
+  border: 1px solid #E9E9E9;
+  border-radius: 12px;
+  padding: 0 12px;
+  font-size: 16px;
+  direction: rtl;
+  transition: 0.25s;
+}
+
+.form-control:focus {
+  border-color: #1D3A77;
+  background-color: #fff;
+  box-shadow: 0 0 6px rgba(29, 58, 119, 0.15);
+}
+
+/* ===== PASSWORD ===== */
+.special-password-box {
+  position: relative;
+}
+
+.special-password-input {
+  width: 100%;
+  height: 52px;
+  background-color: #fafafa;
+  border: 1px solid #E9E9E9;
+  border-radius: 12px;
+  padding: 0 40px 0 12px;
+  font-size: 16px;
+}
+
+.special-pass-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+/* ===== PHONE ===== */
+.regphone-row {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  direction: ltr;
+}
+
+.code-dropdown-btn {
+  height: 52px;
+  min-width: 90px;
+  background: #fafafa;
+  border: 1px solid #E9E9E9;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+}
+
+.phone-number-input {
+  flex: 1;
+  height: 52px;
+  border-radius: 12px;
+  border: 1px solid #E9E9E9;
+  background: #fafafa;
+  padding: 0 10px;
+  text-align: right;
+}
+
+/* ===== BUTTON ===== */
+.registeration .btn {
+  background-color: #1D3A77;
+  color: #fff;
+  font-size: 18px;
+  border-radius: 10px;
+  padding: 12px;
+  width: 100%;
+  border: none;
+  font-weight: bold;
+}
+
+.registeration .btn:hover {
+  background-color: #255acb;
+}
+
+/* ===== ERRORS ===== */
+.error {
+color: red;
+    font-size: 15px;
+    margin-top: 4px;
+    font-weight: 500;
+}
+.fa-eye,.fa-eye-slash {
+    position: absolute;
+    top: 18px;
+    left: 6%;
+}
+.error-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.error-modal {
+  background: #fff;
+  width: 90%;
+  max-width: 400px;
+  border-radius: 28px;
+  padding: 60px 24px 24px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+.error-icon-wrapper {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.error-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #ef4444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 36px;
+  box-shadow: 0 10px 25px rgba(239, 68, 68, 0.4);
+}
+
+.error-modal h3 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.error-modal p {
+  color: #777;
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+.error-btn {
+  width: 100%;
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 25px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.error-btn:hover {
+  opacity: 0.9;
+}
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  .registeration .form {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .login-image {
+    display: none;
+  }
+}
