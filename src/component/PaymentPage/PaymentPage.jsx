@@ -4,6 +4,7 @@ import axios from "axios";
 import "./PaymentPage.css";
 import { BaseUrl } from "../../App";
 import { toast } from "react-toastify";
+import Swal from "sweetalert2";
 
 export default function PaymentPage() {
   const navigate = useNavigate();
@@ -32,6 +33,7 @@ export default function PaymentPage() {
     const payload = {
       cart_id: cartId,
       payment_methode: method,
+       source: "web"
     };
 
     if (method === "visa") {
@@ -70,14 +72,35 @@ export default function PaymentPage() {
         },
       });
 
-      toast.success("تم الدفع بنجاح ✅");
+      // toast.success("تم الدفع بنجاح ✅");
 
-      setTimeout(() => {
-        navigate("/confirmedorders");
-      }, 1500);
+
+      // setTimeout(() => {
+      //   navigate("/confirmedorders");
+      // }, 1500);
+Swal.fire({
+  title: "تم الدفع بنجاح 🎉",
+  text: "شكراً لطلبك ✔️",
+  icon: "success",
+  confirmButtonText: "للتأكد من تنفيذ طلبك اضغط هنا",
+  showCloseButton: true, 
+}).then((result) => {
+  if (result.isConfirmed) {
+    navigate("/confirmedorders");
+  }
+});
     } catch (err) {
       console.error(err.response?.data || err);
-      toast.error("فشل تنفيذ عملية الدفع ❌");
+      // toast.error("فشل تنفيذ عملية الدفع ❌");
+      Swal.fire({
+  title: "فشل الدفع ❌",
+  text: "تأكد من البيانات أو حاول طريقة دفع أخرى",
+  icon: "error",
+  confirmButtonText: "رجوع",
+    showCloseButton: true, 
+
+});
+      
     }
   };
 

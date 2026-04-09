@@ -31,7 +31,7 @@
     "react-select-country-list": "^2.2.3",
     "react-toastify": "^11.0.5",
     "root": "file:..",
-    "sweetalert2": "^11.26.20",
+    "sweetalert2": "^11.26.24",
     "swiper": "^12.0.3",
     "web-vitals": "^5.1.0"
   },
