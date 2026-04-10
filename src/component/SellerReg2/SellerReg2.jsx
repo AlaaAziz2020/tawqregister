@@ -375,7 +375,7 @@ setLoading(false);
   
 
   <div className="col-md-6 col-12">
-    <label>نوع النشاط</label>
+    <label className="pb-2">نوع النشاط</label>
     <select
       className="form-control"
       value={activityType}
@@ -401,10 +401,10 @@ setLoading(false);
       <small className="text-danger">{errors.activityType}</small>
     )}
   </div>
-<div className="col-12 col-md-6 branches-mob">
-      <label>عدد الفروع</label>
+<div className="col-12 col-md-6 ">
+      <label className="mb-2">عدد الفروع</label>
     <input
-      className="form-control" placeholder="ادخل عدد الفروع "
+      className="form-control pb-2" placeholder="ادخل عدد الفروع "
       value={branchesCount}
       // onChange={(e) => setBranchesCount(e.target.value)}
       onChange={(e) => {

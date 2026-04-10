@@ -1,6 +1,24 @@
-@media (max-width:768px){
+/* @media (max-width:768px){
     .branches-mob{
             margin-top: 10%;
 
     }
+} */
+ .form {
+  padding: 20px;
+}
+.form-control {
+  width: 100%;
+  height: 48px;
+  border-radius: 10px;
+}
+  .row > div {
+    margin-bottom: 15px;
+  }
+
+@media (max-width: 768px) {
+  .form {
+    padding: 15px;
+    margin-top: 0 !important;
+  }
 }
