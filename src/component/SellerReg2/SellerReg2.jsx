@@ -401,7 +401,7 @@ setLoading(false);
       <small className="text-danger">{errors.activityType}</small>
     )}
   </div>
-<div className="col-12 col-md-6">
+<div className="col-12 col-md-6 branches-mob">
       <label>عدد الفروع</label>
     <input
       className="form-control" placeholder="ادخل عدد الفروع "
@@ -422,11 +422,10 @@ setLoading(false);
     )}
   </div>
 </div>   
-<br/>
 {/* <label className="mt-1 pb-2">عنوان الفرع 1</label> */}
 {branchAddresses.map((addr, index) => (
   <div key={index}>
-    <label className=" pb-2">
+    <label className=" pb-2 pt-4">
       عنوان الفرع {index + 1}
     </label>
 
@@ -459,11 +458,10 @@ setLoading(false);
 {errors.branchAddresses && (
   <small className="text-danger">{errors.branchAddresses}</small>
 )}
-<br/>
-<div className="row mt-3">
+<div className="row ">
 
-<div className="col-12 col-md-6">
-      <label>إجمالي المساحة</label>
+<div className="col-12 col-md-6 pt-4">
+      <label className="">إجمالي المساحة</label>
    {/* <div
   style={{
     background: "#f5f5f5",
@@ -546,7 +544,7 @@ setLoading(false);
       
     />
   </div> */}
-<div className="col-12 col-md-6">
+<div className="col-12 col-md-6 pt-4">
   
   
   <label>مدة التعاقد</label>

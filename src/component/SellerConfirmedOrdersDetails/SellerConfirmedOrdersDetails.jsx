@@ -126,8 +126,8 @@ await axios.post(
     >
       {/* USER */}
       <div className="card-box mb-4 user-card">
-        <div className="avatar-circle mb-3">
-          <i className="fa-solid fa-user m-auto"></i>
+        <div className="avatar-circle mb-3 " style={{height:"70px",width:"70px"}}>
+          <i className="fa-solid fa-user m-auto "></i>
         </div>
         <div>
           <h5 className="fw-bold">{userInfo?.name}</h5>
@@ -144,9 +144,36 @@ await axios.post(
         {items.map((item) => (
           <div className="card-box mb-3" key={item.item_id}>
             <div className="product-wrapper-new position-relative w-100">
-              <div className="side-lock-codetails">
+              
+              {/* <div className="side-lock-codetails">
                 <i className="fa fa-lock colockicon"></i>
-              </div>
+              </div> */}
+              {/* {!item.image && (
+  <div className="side-lock-codetails">
+    <i className="fa fa-lock colockicon"></i>
+  </div>
+)} */}
+<div className="side-lock-codetails">
+  {item.image ? (
+    <img
+      src={item.image}
+      alt=""
+      onError={(e) => {
+    e.target.style.display = "none";
+    e.target.parentNode.innerHTML =
+      '<i class="fa fa-lock colockicon"></i>';
+  }}
+      style={{
+        width: "100%",
+        height: "100%",
+        objectFit: "cover",
+        borderRadius: "8px"
+      }}
+    />
+  ) : (
+    <i className="fa fa-lock colockicon"></i>
+  )}
+</div>
 
               <div className="coproduct-info">
                 <h6 className="fw-bold mb-1">{item.item_name}</h6>

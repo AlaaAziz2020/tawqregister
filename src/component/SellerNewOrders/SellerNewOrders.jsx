@@ -49,9 +49,9 @@ export default function SellerNewOrders() {
               {loading && <p className="text-center">Loading...</p>}
 
               {!loading && orders.length === 0 && (
-                <div className="empty-orders text-center">
-                  <img src={emptycart} alt="No orders" width="150" />
-                  <p className="mt-3">لا توجد طلبات حالياً</p>
+                <div className="empty-orders text-center mb-5 pb-5">
+                  <img  src={emptycart} alt="No orders" width="300" />
+                  <h3 className="mt-3 fw-bold mb-5">لا توجد طلبات حالياً</h3>
                 </div>
               )}
 
