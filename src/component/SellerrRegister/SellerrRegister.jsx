@@ -196,9 +196,8 @@ export default function SellerrRegister() {
                 <small className="text-danger">{errors.username}</small>
               )}
 
-              <br />
 
-              <label className="mt-3">رقم الجوال</label>
+              <label className="pt-2">رقم الجوال</label>
 
               <div className="regphone-row">
                 <div className="code-dropdown" ref={dropdownRef}>
@@ -259,9 +258,8 @@ export default function SellerrRegister() {
                 <small className="text-danger">{errors.phone}</small>
               )}
 
-              <br />
 
-              <label className="mt-3">البريد الإلكتروني</label>
+              <label className="pt-2">البريد الإلكتروني</label>
               <input
                 className={`form-control ${errors.email ? "is-invalid" : ""}`}
                 value={email}
@@ -276,9 +274,8 @@ export default function SellerrRegister() {
                 <small className="text-danger">{errors.email}</small>
               )}
 
-              <br />
 
-              <label className="mt-3">كلمة المرور</label>
+              <label className="pt-2">كلمة المرور</label>
 
               <div className="special-password-box">
                 <input
@@ -305,9 +302,7 @@ export default function SellerrRegister() {
                 <small className="text-danger">{errors.password}</small>
               )}
 
-              <br />
-
-              <label className="mt-3">كود المسوق (اختياري)</label>
+              <label className="pt-2 pb-2">كود المسوق (اختياري)</label>
               <input
                 className="form-control mb-4"
                 value={referralCode}
@@ -315,8 +310,8 @@ export default function SellerrRegister() {
                 onChange={(e) => setReferralCode(e.target.value)}
               />
 
-              <div className="row mt-3">
-                <div className="col-md-6">
+              <div className="row mt-2">
+                <div className="col-md-6 mb-2">
                   <label>الدولة</label>
 
                   <input
@@ -337,7 +332,7 @@ export default function SellerrRegister() {
                   )}
                 </div>
 
-                <div className="col-md-6 pb-3">
+                <div className="col-md-6 mb-2">
                   <label>المدينة / المحافظة</label>
 
                   <input
@@ -357,7 +352,7 @@ export default function SellerrRegister() {
                 </div>
               </div>
 
-              <label className="pb-3 pt-2">العنوان</label>
+              <label className="pb-3 ">العنوان</label>
               <input
                 className={`form-control ${errors.address ? "is-invalid" : ""}`}
                 value={address}

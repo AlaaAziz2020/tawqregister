@@ -425,7 +425,7 @@ setLoading(false);
 {/* <label className="mt-1 pb-2">عنوان الفرع 1</label> */}
 {branchAddresses.map((addr, index) => (
   <div key={index}>
-    <label className=" pb-2 pt-4">
+    <label className=" pb-2 ">
       عنوان الفرع {index + 1}
     </label>
 
@@ -449,55 +449,15 @@ setLoading(false);
     )}
   </div>
 ))}
-{/* <input
-  className="form-control"
-  placeholder="ادخل عنوان الفرع"
-  value={branchAddress}
-  onChange={(e) => setBranchAddress(e.target.value)}
-/> */}
+
 {errors.branchAddresses && (
   <small className="text-danger">{errors.branchAddresses}</small>
 )}
-<div className="row ">
+<div className="row pt-3">
 
-<div className="col-12 col-md-6 pt-4">
+<div className="col-12 col-md-6 ">
       <label className="">إجمالي المساحة</label>
-   {/* <div
-  style={{
-    background: "#f5f5f5",
-    border: "1px solid #E5E5E5",
-    borderRadius: "10px",
-    overflow: "hidden",
-    height: "48px",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    padding: "0 10px"
-  }}
->
-  <input
-    type="text"
-    value={space}
-    onChange={(e) => setSpace(e.target.value)}
-    placeholder="ادخل المساحة"
-    style={{
-      border: "none",
-      background: "transparent",
-      outline: "none",
-      width: "100%",
-      textAlign: "right"
-    }}
-  />
-
-  <span
-    style={{
-      padding: "0 10px",
-      fontWeight: "500"
-    }}
-  >
-    م²
-  </span>
-</div> */}
+  
 <div
   style={{
     background: "#f5f5f5",
@@ -544,7 +504,7 @@ setLoading(false);
       
     />
   </div> */}
-<div className="col-12 col-md-6 pt-4">
+<div className="col-12 col-md-6 ">
   
   
   <label>مدة التعاقد</label>
@@ -589,7 +549,6 @@ setLoading(false);
 )}
 </div>
 </div>   
-              <br/>
 
 
 <label className="mt-3">تحميل السجل التجاري والوثائق</label>
@@ -616,7 +575,7 @@ setLoading(false);
 
 <br/>
 
-<label className="mt-3">روابط مواقع التواصل الاجتماعي</label>
+<label className="mt-2">روابط مواقع التواصل الاجتماعي</label>
 <input
   className="form-control"
   placeholder="ادخل رابط تواصل"

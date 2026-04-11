@@ -130,22 +130,23 @@ setShowError(true);
           </div>
 
           <div className="form col-12 col-md-6 text-end">
-            <div className="text-center mb-3">
-              <img src={logo} alt="logo" />
+            <div className="text-center mb-3 ">
+              <img src={logo} alt="logo" style={{width:"80px"}} />
             </div>
 
            <div className="field">
   <label>اسم المستخدم</label>
   <input
     className="form-control"
+    placeholder="الاسم"
     value={username}
     onChange={(e) => setUsername(e.target.value)}
   />
   {errors.username && <small className="error">{errors.username}</small>}
 </div>
 
-           <div className="field">
-<label className="mt-3">رقم الجوال</label>
+           <div className="field pt-3">
+<label className="">رقم الجوال</label>
 
 <div className="regphone-row">
   <div className="code-dropdown" ref={dropdownRef}>
@@ -198,11 +199,11 @@ setShowError(true);
 </div>
 
 {errors.phone && <small className="text-danger">{errors.phone}</small>}
-<br />
-           </div>
-                      <div className="field">
 
-            <label className=" pb-3">البريد الإلكتروني</label>
+           </div>
+                      <div className="field pt-3">
+
+            <label className="">البريد الإلكتروني</label>
            <input
   className="form-control"
   placeholder="البريد الإلكتروني"
@@ -229,8 +230,8 @@ setShowError(true);
 <div>
 
 </div>
-<div className="field">
-    <label className="pt-3 pb-2">كلمة المرور</label>
+<div className="field pt-3">
+    <label className=" pb-2">كلمة المرور</label>
             <div className="special-password-box">
          <input
   type={showPassword ? "text" : "password"}
@@ -264,8 +265,8 @@ setShowError(true);
             {apiError && <p className="text-danger">{apiError}</p>}
             
 </div>
-<div className="field">
-                    <label className=" mb-3">كود المسوق (اختياري)</label>
+<div className="field pt-3">
+                    <label className=" mb-2">كود المسوق (اختياري)</label>
               <input className="form-control"
                 value={referralCode} placeholder="########"
                 onChange={(e) => setReferralCode(e.target.value)} />
@@ -273,10 +274,10 @@ setShowError(true);
               {apiError && <p className="text-danger mt-2">{apiError}</p>}
               </div>
 
-              <div className="field">
+              <div className="field pt-3">
        <div className="row ">
   {/* المدينة */}
-  <div className="col-12 col-md-6 mb-3 text-end">
+  <div className="col-12 col-md-6  text-end">
     <label className="mb-2 fw-semibold">المدينة/المحافظة</label>
     {/* <input
       className="form-control"
@@ -301,7 +302,7 @@ setShowError(true);
     )}
   </div>
   {/* الدولة */}
-  <div className="col-12 col-md-6 mb-2 text-end">
+  <div className="col-12 col-md-6  text-end">
     <label className="mb-2 fw-semibold">الدولة</label>
     {/* <input
       className="form-control"
@@ -345,7 +346,7 @@ setShowError(true);
 </div>
         
             <button
-              className="btn w-100 text-white "
+              className="btn w-100 text-white mt-3"
               onClick={handleSubmit}
               disabled={loading}
             >
