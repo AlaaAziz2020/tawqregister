@@ -183,7 +183,7 @@ export default function SellerrRegister() {
             <form onSubmit={(e) => e.preventDefault()}>
               <label>اسم المحل / البائع</label>
               <input
-                className={`form-control ${errors.username ? "is-invalid" : ""}`}
+                className={`form-control ${errors.username ? "" : ""}`}
                 value={username}
                 placeholder="الاسم"
                 onChange={(e) => {
@@ -192,12 +192,12 @@ export default function SellerrRegister() {
                    handleFieldChange("username", e.target.value);
                 }}
               />
+             
               {errors.username && (
-                <small className="text-danger">{errors.username}</small>
+                <small className="text-danger d-block pb-2">{errors.username}</small>
               )}
 
-
-              <label className="pt-2">رقم الجوال</label>
+              <label className="">رقم الجوال</label>
 
               <div className="regphone-row">
                 <div className="code-dropdown" ref={dropdownRef}>
@@ -240,7 +240,7 @@ export default function SellerrRegister() {
 
                 <input
                   className={`phone-number-input text-end ${
-                    errors.phone ? "is-invalid" : ""
+                    errors.phone ? "" : ""
                   }`}
                   value={phone}
                   onChange={(e) => {
@@ -255,13 +255,13 @@ export default function SellerrRegister() {
               </div>
 
               {errors.phone && (
-                <small className="text-danger">{errors.phone}</small>
+                <small className="text-danger d-block pb-1">{errors.phone}</small>
               )}
 
 
               <label className="pt-2">البريد الإلكتروني</label>
               <input
-                className={`form-control ${errors.email ? "is-invalid" : ""}`}
+                className={`form-control ${errors.email ? "" : ""}`}
                 value={email}
                 placeholder="example@email.com"
                 onChange={(e) => {
@@ -271,7 +271,7 @@ export default function SellerrRegister() {
                 }}
               />
               {errors.email && (
-                <small className="text-danger">{errors.email}</small>
+                <small className="text-danger d-block pb-1">{errors.email}</small>
               )}
 
 
@@ -281,7 +281,7 @@ export default function SellerrRegister() {
                 <input
                   type={showPassword ? "text" : "password"}
                   className={`special-password-input ${
-                    errors.password ? "is-invalid" : ""
+                    errors.password ? "" : ""
                   }`}
                   value={password}
                   onChange={(e) => {
@@ -299,8 +299,9 @@ export default function SellerrRegister() {
               </div>
 
               {errors.password && (
-                <small className="text-danger">{errors.password}</small>
+                <small className="text-danger d-block pb-1">{errors.password}</small>
               )}
+ 
 
               <label className="pt-2 pb-2">كود المسوق (اختياري)</label>
               <input
@@ -310,14 +311,14 @@ export default function SellerrRegister() {
                 onChange={(e) => setReferralCode(e.target.value)}
               />
 
-              <div className="row mt-2">
-                <div className="col-md-6 mb-2">
+              <div className="row">
+                <div className="col-md-6 ">
                   <label>الدولة</label>
 
                   <input
                     type="text"
                     className={`form-control ${
-                      errors.country ? "is-invalid" : ""
+                      errors.country ? "" : ""
                     }`}
                     placeholder="اسم الدولة"
                     value={country}
@@ -328,16 +329,16 @@ export default function SellerrRegister() {
                   />
 
                   {errors.country && (
-                    <small className="text-danger">{errors.country}</small>
+                    <small className="text-danger d-block pb-1">{errors.country}</small>
                   )}
                 </div>
 
-                <div className="col-md-6 mb-2">
+                <div className="col-md-6 ">
                   <label>المدينة / المحافظة</label>
 
                   <input
                     type="text"
-                    className={`form-control ${errors.area ? "is-invalid" : ""}`}
+                    className={`form-control ${errors.area ? "" : ""}`}
                     placeholder="اسم المدينة"
                     value={area}
                     onChange={(e) => {
@@ -347,14 +348,14 @@ export default function SellerrRegister() {
                   />
 
                   {errors.area && (
-                    <small className="text-danger">{errors.area}</small>
+                    <small className="text-danger d-block pb-1">{errors.area}</small>
                   )}
                 </div>
               </div>
 
               <label className="pb-3 ">العنوان</label>
               <input
-                className={`form-control ${errors.address ? "is-invalid" : ""}`}
+                className={`form-control ${errors.address ? "" : ""}`}
                 value={address}
                 placeholder="العنوان"
                 onChange={(e) => {
@@ -371,7 +372,7 @@ export default function SellerrRegister() {
 
               <button
                 type="button"
-                className="btn w-100 text-white"
+                className="btn w-100 text-white mt-2"
                 onClick={handleNext}
                 style={{ backgroundColor: "#1d3a77", borderRadius: "10px" }}
               >

@@ -375,7 +375,7 @@ setLoading(false);
   
 
   <div className="col-md-6 col-12">
-    <label className="pb-2">نوع النشاط</label>
+    <label className="pb-2 pt-1">نوع النشاط</label>
     <select
       className="form-control"
       value={activityType}
@@ -401,7 +401,7 @@ setLoading(false);
       <small className="text-danger">{errors.activityType}</small>
     )}
   </div>
-<div className="col-12 col-md-6 ">
+<div className="col-12 col-md-6 branchnum">
       <label className="mb-2">عدد الفروع</label>
     <input
       className="form-control pb-2" placeholder="ادخل عدد الفروع "
@@ -424,8 +424,8 @@ setLoading(false);
 </div>   
 {/* <label className="mt-1 pb-2">عنوان الفرع 1</label> */}
 {branchAddresses.map((addr, index) => (
-  <div key={index}>
-    <label className=" pb-2 ">
+  <div key={index} className="mb-4">
+    <label className=" pb-2 mt-3">
       عنوان الفرع {index + 1}
     </label>
 
@@ -453,7 +453,7 @@ setLoading(false);
 {errors.branchAddresses && (
   <small className="text-danger">{errors.branchAddresses}</small>
 )}
-<div className="row pt-3">
+<div className="row mb-3">
 
 <div className="col-12 col-md-6 ">
       <label className="">إجمالي المساحة</label>
@@ -496,18 +496,11 @@ setLoading(false);
 )}
   </div>
 
-  {/* <div className="col-md-6">
-    <label>مدة التعاقد</label>
-    <input
-      className="form-control"
-      value={period}
-      
-    />
-  </div> */}
+  
 <div className="col-12 col-md-6 ">
   
   
-  <label>مدة التعاقد</label>
+  <label className="contract-date">مدة التعاقد</label>
 
   <div className="" style={{
     background: "#f5f5f5",
@@ -551,7 +544,7 @@ setLoading(false);
 </div>   
 
 
-<label className="mt-3">تحميل السجل التجاري والوثائق</label>
+<label className="mt-2">تحميل السجل التجاري والوثائق</label>
 
 <div className="file-upload pb-3" style={{background:"#da1d1d"}}>
   <label className="upload-btn mx-auto text-white pt-3">
@@ -573,9 +566,8 @@ setLoading(false);
   </span>
 </div>
 
-<br/>
 
-<label className="mt-2">روابط مواقع التواصل الاجتماعي</label>
+<label className="mt-4">روابط مواقع التواصل الاجتماعي</label>
 <input
   className="form-control"
   placeholder="ادخل رابط تواصل"

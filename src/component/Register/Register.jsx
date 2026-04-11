@@ -142,7 +142,7 @@ setShowError(true);
     value={username}
     onChange={(e) => setUsername(e.target.value)}
   />
-  {errors.username && <small className="error">{errors.username}</small>}
+  {errors.username && <small className="error text-danger">{errors.username}</small>}
 </div>
 
            <div className="field pt-3">
