@@ -203,8 +203,18 @@ const handleSearch = () => {
           <i
   className="fa fa-bell tn-nav-icon"
   // onClick={() => navigate("/notification")}
-  onClick={async () => {
-  await getMyToken(); 
+//   onClick={async () => {
+//   await getMyToken(); 
+//   navigate("/notification");
+// }}
+onClick={async () => {
+  if (Notification.permission === "default") {
+    await getMyToken(); // يظهر popup
+  } else if (Notification.permission === "denied") {
+    alert("فعّل الإشعارات من إعدادات المتصفح");
+    return;
+  }
+
   navigate("/notification");
 }}
   style={{ cursor: "pointer" }}
