@@ -1,6 +1,7 @@
 import React from "react";
 import "../Notification/Notification.css";
 import notifyIcon from "../../assets/cart-notification.jpg"
+
 export default function Notification() {
   const notifications = [
     {

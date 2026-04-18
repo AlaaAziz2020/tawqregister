@@ -161,9 +161,11 @@ import SellerNotifications from './component/SellerNotifications/SellerNotificat
 import SellerReg2 from './component/SellerReg2/SellerReg2';
 import OfferstawqBreif from './component/OfferstawqBreif/OfferstawqBreif';
 import Terms from './component/Terms/Terms';
+import { useEffect } from "react";
+import { getMyToken } from "./getToken";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-export const BaseUrl = "https://toknagah.viking-iceland.online/api/";
+export const BaseUrl = "https://api.tokalnaja.com/api/";
 const router = createBrowserRouter([
   {
     path: '/',
@@ -396,8 +398,17 @@ const router = createBrowserRouter([
 ]);
 
 function App() {
+useEffect(() => {
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker
+      .register("/firebase-messaging-sw.js")
+      .then((reg) => console.log("✅ SW registered", reg))
+      .catch((err) => console.log("❌ SW error", err));
+  }
+}, []);
   return (
     <>
+    
       <RouterProvider router={router} />
 
       <ToastContainer
@@ -405,6 +416,7 @@ function App() {
         autoClose={2000}
         theme="colored"
       />
+      
     </>
   );
 }

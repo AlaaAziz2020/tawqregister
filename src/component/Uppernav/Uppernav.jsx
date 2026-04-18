@@ -5,8 +5,11 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { BaseUrl } from "../../App";
 import BuyerServicesUrl from "../../BuyerServicesUrl";
+import { getMyToken } from "../../getToken";
+
 export default function Uppernav() {
   const [showLogout, setShowLogout] = useState(false);
+  
 
   const [cartCount, setCartCount] = useState(0);
   const [searchValue, setSearchValue] = useState("");
@@ -199,7 +202,11 @@ const handleSearch = () => {
            
           <i
   className="fa fa-bell tn-nav-icon"
-  onClick={() => navigate("/notification")}
+  // onClick={() => navigate("/notification")}
+  onClick={async () => {
+  await getMyToken(); 
+  navigate("/notification");
+}}
   style={{ cursor: "pointer" }}
 ></i>
             {/* 🛒 CART */}
