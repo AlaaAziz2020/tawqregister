@@ -3,14 +3,16 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import "../Notification/Notification.css";
 import notifyIcon from "../../assets/cart-notification.jpg";
-
+import BuyerServicesUrl from "../../BuyerServicesUrl";
+import { BaseUrl } from "../../App";
 export default function Notification() {
   const [notifications, setNotifications] = useState([]);
 
   async function getNotifications() {
     try {
       const res = await axios.get(
-        "https://api.tokalnaja.com/api/notifications",
+        BaseUrl+BuyerServicesUrl.GetNotifications,
+        
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,

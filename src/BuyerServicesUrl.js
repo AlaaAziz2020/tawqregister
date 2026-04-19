@@ -10,6 +10,7 @@ const BuyerServicesUrl = {
  
   // notifications
   Notifications: "register-device-token",
+  GetNotifications:"notifications",
   //categories
   GetCategory: "user/categories",
   //Product
