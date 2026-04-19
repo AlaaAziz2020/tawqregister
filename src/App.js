@@ -163,6 +163,8 @@ import OfferstawqBreif from './component/OfferstawqBreif/OfferstawqBreif';
 import Terms from './component/Terms/Terms';
 import { useEffect } from "react";
 import { getMyToken } from "./getToken";
+import { getToken, onMessage } from "firebase/messaging";
+import { messaging } from "./firebase";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 export const BaseUrl = "https://api.tokalnaja.com/api/";
@@ -399,12 +401,20 @@ const router = createBrowserRouter([
 
 function App() {
 useEffect(() => {
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker
-      .register("/firebase-messaging-sw.js")
-      .then((reg) => console.log("✅ SW registered", reg))
-      .catch((err) => console.log("❌ SW error", err));
-  }
+  getMyToken();
+  onMessage(messaging, (payload) => {
+    console.log("📩 Message received:", payload);
+
+    alert(
+      payload.notification?.title + "\n" +
+      payload.notification?.body
+    );
+  });
+  onMessage(messaging, (payload) => {
+  console.log("📩 Message:", payload);
+
+  alert(payload.notification?.title); 
+});
 }, []);
   return (
     <>

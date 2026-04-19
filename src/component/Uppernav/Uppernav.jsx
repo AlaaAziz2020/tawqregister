@@ -209,7 +209,7 @@ const handleSearch = () => {
 // }}
 onClick={async () => {
   if (Notification.permission === "default") {
-    await getMyToken(); // يظهر popup
+    await getMyToken();
   } else if (Notification.permission === "denied") {
     alert("فعّل الإشعارات من إعدادات المتصفح");
     return;

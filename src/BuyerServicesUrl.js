@@ -7,7 +7,9 @@ const BuyerServicesUrl = {
   ChangePassword: "user/auth/change-password",
   ForgetPassword: "user/auth/forget-password",
   ResetPassword: "user/auth/reset-password",
-
+ 
+  // notifications
+  Notifications: "register-device-token",
   //categories
   GetCategory: "user/categories",
   //Product
