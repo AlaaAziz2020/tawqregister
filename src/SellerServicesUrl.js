@@ -15,6 +15,9 @@ const SellerServicesUrl = {
   //orders details
 // OrderDetails: "saller/order-details",
 OrderDetails: "saller/order-details",
+  // notifications
+  SellerNotifications: "register-device-token",
+  GetSellerNotifications:"notifications",
 
   //Home
     SellerHome: "user/home",

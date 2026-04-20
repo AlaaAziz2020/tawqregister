@@ -14,6 +14,7 @@ export default function Cart() {
   const [updatingItem, setUpdatingItem] = useState(null);
 
   const token = localStorage.getItem("token");
+  
 
   useEffect(() => {
     // if (!token) {
