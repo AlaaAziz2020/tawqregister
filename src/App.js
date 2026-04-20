@@ -167,6 +167,7 @@ import { getToken, onMessage } from "firebase/messaging";
 import { messaging } from "./firebase";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import PaymentResult from './component/PaymentResult/PaymentResult';
 export const BaseUrl = "https://api.tokalnaja.com/api/";
 const router = createBrowserRouter([
   {
@@ -267,7 +268,8 @@ const router = createBrowserRouter([
       {path: 'sugglist' ,element:<SuggList/>},
       { path: 'shopping', element: <Shopping /> },
       { path: 'orders', element: <Orders /> },
-      { path: 'paymentpage', element: <PaymentPage /> },
+      { path: 'payment', element: <PaymentPage /> },
+      {path:"payment-result" ,element:<PaymentResult/>},
       { path: 'financialsupport', element:<PrivateRoute><FinancialSupport /></PrivateRoute>  },
       { path: 'eyesuccess', element:<PrivateRoute><EyeSuccess /></PrivateRoute>  },
       { path: 'financialsuccess', element: <FinancialSuccess /> },

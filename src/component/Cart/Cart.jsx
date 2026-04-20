@@ -32,6 +32,7 @@ export default function Cart() {
           Accept: "application/json",
         },
       });
+      console.log(cart);
       setCart(res.data.data);
     } catch (err) {
       console.error("Fetch cart error:", err.response?.data || err);
@@ -242,14 +243,21 @@ export default function Cart() {
             </span>
           </div>
 
-          <button
-            className="checkout-btn"
-            onClick={() =>
-              navigate("/paymentpage", {
-                state: { cartId: cart.cart_id },
-              })
-            }
-          >
+<button
+  className="checkout-btn"
+  disabled={!cart}
+  onClick={() => {
+    if (!cart) return;
+
+    console.log("cart id:", cart.cart_id);
+
+    localStorage.setItem("cartId", cart.cart_id);
+
+    navigate("/payment", {
+      state: { cartId: cart.cart_id },
+    });
+  }}
+>
             التحويل للدفع
           </button>
         </div>

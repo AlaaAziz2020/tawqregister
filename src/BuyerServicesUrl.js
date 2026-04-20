@@ -56,6 +56,9 @@ ShowProfile: "user/show-profile",
 UpdateProfile: "user/update-profile",
 // un token
 
+//payment
+PaymentgateWay:"https://ksa.paymob.com/v1/intention"
+
 
 };
 

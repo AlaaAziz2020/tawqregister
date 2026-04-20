@@ -5,13 +5,16 @@ import "./PaymentPage.css";
 import { BaseUrl } from "../../App";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
+import BuyerServicesUrl from "../../BuyerServicesUrl";
+
 
 export default function PaymentPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const token = localStorage.getItem("token");
 
-  const cartId = location.state?.cartId;
+ const cartId =
+  location.state?.cartId || localStorage.getItem("cartId");
 
   const [method, setMethod] = useState("cash");
 
@@ -64,46 +67,71 @@ export default function PaymentPage() {
       Object.assign(payload, form);
     }
 
-    try {
-      await axios.post(`${BaseUrl}user/send-order`, payload, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          Accept: "application/json",
-        },
-      });
+try {
+  await axios.post(`${BaseUrl}user/send-order`, payload, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/json",
+    },
+  });
 
-      // toast.success("تم الدفع بنجاح ✅");
-
-
-      // setTimeout(() => {
-      //   navigate("/confirmedorders");
-      // }, 1500);
-Swal.fire({
-  title: "تم الدفع بنجاح 🎉",
-  text: "شكراً لطلبك ✔️",
-  icon: "success",
-  confirmButtonText: "للتأكد من تنفيذ طلبك اضغط هنا",
-  showCloseButton: true, 
-}).then((result) => {
-  if (result.isConfirmed) {
-    navigate("/confirmedorders");
-  }
-});
-    } catch (err) {
-      console.error(err.response?.data || err);
-      // toast.error("فشل تنفيذ عملية الدفع ❌");
-      Swal.fire({
-  title: "فشل الدفع ❌",
-  text: "تأكد من البيانات أو حاول طريقة دفع أخرى",
-  icon: "error",
-  confirmButtonText: "رجوع",
-    showCloseButton: true, 
-
-});
-      
+  Swal.fire({
+    title: "تم الدفع بنجاح 🎉",
+    text: "شكراً لطلبك ✔️",
+    icon: "success",
+    confirmButtonText: "للتأكد من تنفيذ طلبك اضغط هنا",
+    showCloseButton: true,
+  }).then((result) => {
+    if (result.isConfirmed) {
+      navigate("/confirmedorders");
     }
-  };
+  });
 
+} catch (err) {
+  console.error(err.response?.data || err);
+
+  Swal.fire({
+    title: "فشل الدفع ❌",
+    text: "تأكد من البيانات أو حاول طريقة دفع أخرى",
+    icon: "error",
+    confirmButtonText: "رجوع",
+    showCloseButton: true,
+  });
+}
+  };
+async function payWithPaymob() {
+  try {
+    const totalPrice = location.state?.total || 100;
+
+    const cartId =
+      location.state?.cartId || localStorage.getItem("cartId");
+          localStorage.setItem("cartId", cartId);
+
+ const res = await axios.post(
+  `https://ksa.paymob.com/v1/intention`,
+  {
+    cartId,
+    amount: totalPrice,
+    redirection_url: "http://localhost:3000/payment-result"
+  },
+  {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  }
+);
+console.log(res.data);
+    const selected = res.data.payment_keys.find(
+      (item) => item.integration === 23764
+    );
+
+    if (!selected) return;
+
+    window.location.href = `https://ksa.paymob.com/unifiedcheckout/?publicKey=${selected.key}`;
+  } catch (err) {
+    console.log(err.response?.data);
+  }
+}
   return (
     <div className="payment-page container mb-5 mt-5 pt-5 pb-5">
       <h1 className="payment-title mt-5 pt-5">
@@ -226,7 +254,8 @@ Swal.fire({
             </div>
           )}
 
-          <button className="pay-btn" onClick={payNow}>
+          <button className="pay-btn"
+         onClick={method === "visa" ? payWithPaymob : payNow}>
             ادفع الآن
           </button>
         </div>
