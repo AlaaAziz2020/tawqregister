@@ -31,7 +31,19 @@ const [address, setAddress] = useState("");
   const [apiError, setApiError] = useState("");
 const [showSuccess, setShowSuccess] = useState(false);
 const [showError, setShowError] = useState(false);
+const [userType, setUserType] = useState("customer"); // customer 
+const [profileImage, setProfileImage] = useState(null);
+const [commercialRegister, setCommercialRegister] = useState(null);
 
+const [activityType, setActivityType] = useState("");
+const [countBranches, setCountBranches] = useState("");
+const [area, setArea] = useState("");
+const [period, setPeriod] = useState("");
+
+const [linkFacebook, setLinkFacebook] = useState("");
+const [linkWhatsapp, setLinkWhatsapp] = useState("");
+const [linkInsta, setLinkInsta] = useState("");
+const [linkSnab, setLinkSnab] = useState("");
   const dropdownRef = useRef(null);
 
 const countries = useMemo(
@@ -45,79 +57,176 @@ const [selectedIso2, setSelectedIso2] = useState("eg");
   // const passwordRegex = /^\d{9}$/;
 
 
-  const validate = () => {
-    let temp = {};
-    if (!username.trim()) temp.username = "اسم المستخدم مطلوب";
+//   const validate = () => {
+//     let temp = {};
+//     if (!username.trim()) temp.username = "اسم المستخدم مطلوب";
 
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    // if (!emailPattern.test(email)) temp.email = "البريد الإلكتروني مطلوب ";
-    if (!email.trim()) {
-  temp.email = "البريد الإلكتروني مطلوب";
-} else if (!emailPattern.test(email)) {
-  temp.email = "يرجى إدخال بريد إلكتروني صالح";
-}
-
-    if (!country) temp.country = "يرجى اختيار الدولة";
-
-    if (!phone) temp.phone = "رقم الجوال مطلوب";
-    if (phone && (phone.length < 7 || phone.length > 12))
-      temp.phone = " يرجى ادخال رقم هاتف صحيح";
-
-//  if (!password.trim()) {
-//   temp.password = "كلمة المرور مطلوبة";
-// } else if (!passwordRegex.test(password)) {
-// temp.password = "يجب ألا تقل كلمة المرور عن 6 أحرف ";
+//     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+//     // if (!emailPattern.test(email)) temp.email = "البريد الإلكتروني مطلوب ";
+//     if (!email.trim()) {
+//   temp.email = "البريد الإلكتروني مطلوب";
+// } else if (!emailPattern.test(email)) {
+//   temp.email = "يرجى إدخال بريد إلكتروني صالح";
 // }
-if (!password.trim()) {
-  temp.password = "كلمة المرور مطلوبة";
-} else if (password.length < 6) {
-  temp.password = "يجب ألا تقل كلمة المرور عن 6 أحرف";
-}
 
-    if (!country) temp.country = "    الدولة مطلوبة" ;
-    if (!city.trim()) temp.city = "المدينة مطلوبة";
-    if (!address.trim()) temp.address = "العنوان مطلوب";
+//     if (!country) temp.country = "يرجى اختيار الدولة";
+
+//     if (!phone) temp.phone = "رقم الجوال مطلوب";
+//     if (phone && (phone.length < 7 || phone.length > 12))
+//       temp.phone = " يرجى ادخال رقم هاتف صحيح";
+
+// //  if (!password.trim()) {
+// //   temp.password = "كلمة المرور مطلوبة";
+// // } else if (!passwordRegex.test(password)) {
+// // temp.password = "يجب ألا تقل كلمة المرور عن 6 أحرف ";
+// // }
+// if (!password.trim()) {
+//   temp.password = "كلمة المرور مطلوبة";
+// } else if (password.length < 6) {
+//   temp.password = "يجب ألا تقل كلمة المرور عن 6 أحرف";
+// }
+
+//     if (!country) temp.country = "    الدولة مطلوبة" ;
+//     if (!city.trim()) temp.city = "المدينة مطلوبة";
+//     if (!address.trim()) temp.address = "العنوان مطلوب";
 
 
-    setErrors(temp);
-    return Object.keys(temp).length === 0;
-  };
+//     setErrors(temp);
+//     return Object.keys(temp).length === 0;
+//   };
+const validate = () => {
+  let temp = {};
+
+  if (!username.trim()) temp.username = "اسم المستخدم مطلوب";
+
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!email.trim()) {
+    temp.email = "البريد الإلكتروني مطلوب";
+  } else if (!emailPattern.test(email)) {
+    temp.email = "يرجى إدخال بريد إلكتروني صالح";
+  }
+
+  if (!country.trim()) temp.country = "الدولة مطلوبة";
+  if (!phone.trim()) temp.phone = "رقم الجوال مطلوب";
+  if (phone && (phone.length < 7 || phone.length > 12)) {
+    temp.phone = "يرجى إدخال رقم هاتف صحيح";
+  }
+
+  if (!password.trim()) {
+    temp.password = "كلمة المرور مطلوبة";
+  } else if (password.length < 6) {
+    temp.password = "يجب ألا تقل كلمة المرور عن 6 أحرف";
+  }
+
+  if (!city.trim()) temp.city = "المدينة مطلوبة";
+  if (!address.trim()) temp.address = "العنوان مطلوب";
+
+ 
+
+  setErrors(temp);
+  return Object.keys(temp).length === 0;
+};
 
   
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!validate()) return;
+//   const handleSubmit = async (e) => {
+//     e.preventDefault();
+//     if (!validate()) return;
 
-    setLoading(true);
-    setApiError("");
+//     setLoading(true);
+//     setApiError("");
 
-    try {
-      const response = await axios.post(
-        BaseUrl + BuyerServicesUrl.Register,
-        {
-          type: "customer",
-          username,
-          email,
-          country,
-          code_phone: code.replace("+", ""),
-          phone,
-          password,
-        }
-      );
+//     try {
+//       const response = await axios.post(
+//         BaseUrl + BuyerServicesUrl.Register,
+//         {
+//           type: "customer",
+//           username,
+//           email,
+//           country,
+//           code_phone: code.replace("+", ""),
+//           phone,
+//           password,
+//         }
+//       );
 
-      console.log("REGISTER SUCCESS", response.data);
-      // navigate("/login");
-setShowSuccess(true);
-    } catch (error) {
-      console.log(error.response?.data);
-       setApiError("تحقق من الحقول وحاول مرة أخرى");
-      // setApiError(error.response?.data?.message || "فشل إنشاء الحساب");
-setShowError(true);
-    } finally {
-      setLoading(false);
+//       console.log("REGISTER SUCCESS", response.data);
+//       // navigate("/login");
+// setShowSuccess(true);
+//     } catch (error) {
+//       console.log(error.response?.data);
+//        setApiError("تحقق من الحقول وحاول مرة أخرى");
+//       // setApiError(error.response?.data?.message || "فشل إنشاء الحساب");
+// setShowError(true);
+//     } finally {
+//       setLoading(false);
+//     }
+//   };
+const handleSubmit = async (e) => {
+  e.preventDefault();
+  if (!validate()) return;
+
+  setLoading(true);
+  setApiError("");
+
+  try {
+    const formData = new FormData();
+
+    formData.append("type", userType);
+    formData.append("username", username);
+    formData.append("email", email);
+    formData.append("country", country);
+    formData.append("code_phone", code.replace("+", ""));
+    formData.append("phone", phone);
+    formData.append("password", password);
+    formData.append("city", city);
+    formData.append("location", address);
+
+    if (referralCode.trim()) {
+      formData.append("referral_by", referralCode);
     }
-  };
-  const handleFieldChange = (field, value) => {
+
+    if (profileImage) {
+      formData.append("image", profileImage);
+    }
+
+    // branches as array
+    formData.append("branches[0]", city);
+
+    const response = await axios.post(
+      BaseUrl + BuyerServicesUrl.Register,
+      formData,
+      {
+        headers: {
+          Accept: "application/json",
+        },
+      }
+    );
+
+    console.log("REGISTER SUCCESS", response.data);
+
+    const checkoutUrl = response?.data?.data?.checkout_url;
+
+    if (checkoutUrl) {
+      window.location.href = checkoutUrl;
+      return;
+    }
+
+    setShowSuccess(true);
+  } catch (error) {
+    console.log(error.response?.data || error);
+
+    setApiError(
+      error?.response?.data?.data ||
+      error?.response?.data?.message ||
+      "تحقق من الحقول وحاول مرة أخرى"
+    );
+
+    setShowError(true);
+  } finally {
+    setLoading(false);
+  }
+};
+const handleFieldChange = (field, value) => {
   setErrors((prev) => ({ ...prev, [field]: "" }));
 };
 
@@ -171,10 +280,15 @@ setShowError(true);
             type="button"
             key={c.iso2}
             className="code-item"
+            // onClick={() => {
+            //   setSelectedIso2(c.iso2);
+            //   setIsOpen(false);
+            // }}
             onClick={() => {
-              setSelectedIso2(c.iso2);
-              setIsOpen(false);
-            }}
+  setSelectedIso2(c.iso2);
+  setCode(`+${c.dialCode}`);
+  setIsOpen(false);
+}}
           >
             <span className="code-flag">
               <FlagImage iso2={c.iso2} />
@@ -372,7 +486,7 @@ setShowError(true);
       <h3>تم بنجاح</h3>
       <p>تم إنشاء الحساب بنجاح</p>
 
-      <button
+      {/* <button
         className="success-btn"
         onClick={() => {
           setShowSuccess(false);
@@ -380,7 +494,16 @@ setShowError(true);
         }}
       >
         تسجيل الدخول
-      </button>
+      </button> */}
+      <button
+  className="success-btn"
+  onClick={() => {
+    setShowSuccess(false);
+    navigate("/login");
+  }}
+>
+  متابعة
+</button>
     </div>
   </div>
 )}
