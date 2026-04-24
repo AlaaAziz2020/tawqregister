@@ -262,7 +262,7 @@ onClick={async () => {
 <div className="notification-wrapper" onClick={() => navigate("/notification")}>
   <i className="fa fa-bell tn-nav-icon"></i>
 
-  {notificationCount >= 0 && (
+  {notificationCount > 0 && (
     <span className="notification-badge">
       {notificationCount}
     </span>
