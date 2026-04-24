@@ -112,11 +112,13 @@ async function payWithPaymob() {
   {
     cartId,
     amount: totalPrice,
-    redirection_url: "http://localhost:3000/payment-result"
+    // redirection_url: "http://localhost:3000/payment-result"
+    redirection_url: "https://tokalnaja.com/#/confirmedorders"
   },
   {
     headers: {
-      Authorization: `Bearer ${token}`,
+      // Authorization: `Bearer ${token}`,
+      Authorization: `Token YOUR_SECRET_KEY`,
     },
   }
 );
@@ -132,6 +134,34 @@ console.log(res.data);
     console.log(err.response?.data);
   }
 }
+const goToCheckout = async () => {
+  try {
+    const res = await axios.post(
+      BaseUrl + "user/send-order",
+      {
+        cart_id: cartId,
+          payment_methode: "visa",
+  source: "web"
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    console.log(" RESPONSE:", res.data); 
+    const url = res.data?.data?.checkout_url;
+
+    if (url) {
+      window.location.href = url;
+    } else {
+      console.log("❌ No checkout URL");
+    }
+  } catch (err) {
+    console.log("❌ ERROR:", err.response?.data);
+  }
+};
   return (
     <div className="payment-page container mb-5 mt-5 pt-5 pb-5">
       <h1 className="payment-title mt-5 pt-5">
@@ -255,7 +285,8 @@ console.log(res.data);
           )}
 
           <button className="pay-btn"
-         onClick={method === "visa" ? payWithPaymob : payNow}>
+       //  onClick={method === "visa" ? payWithPaymob : payNow}>
+         onClick={method === "visa" ? goToCheckout : payNow}> 
             ادفع الآن
           </button>
         </div>

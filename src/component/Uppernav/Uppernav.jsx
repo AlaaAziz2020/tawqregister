@@ -10,9 +10,9 @@ import { getMyToken } from "../../getToken";
 export default function Uppernav() {
   const [showLogout, setShowLogout] = useState(false);
   
-
   const [cartCount, setCartCount] = useState(0);
   const [searchValue, setSearchValue] = useState("");
+  const [notificationCount, setNotificationCount] = useState(0);
 
   const navigate = useNavigate();
 
@@ -73,11 +73,17 @@ useEffect(() => {
   const fetchCartCount = async () => {
     const token = localStorage.getItem("token");
 
-    if (!token || token === "undefined" || token === "null") {
-      setCartCount(0);
-      return;
-    }
-
+    // if (!token || token === "undefined" || token === "null") {
+    //   setCartCount(0);
+    //     getNotificationCount();
+    //   return;
+    // }
+    
+if (!token || token === "undefined" || token === "null") {
+  setCartCount(0);
+  setNotificationCount(0); // getNotificationCount
+  return;
+}
     try {
       const res = await axios.get(`${BaseUrl}${BuyerServicesUrl.ShowCart}`, {
         headers: {
@@ -123,6 +129,17 @@ const handler = (e) => {
     window.removeEventListener("authChanged", handler);
   };
 }, []);
+useEffect(() => {
+  getNotificationCount();
+
+  const handler = () => getNotificationCount();
+
+  window.addEventListener("notificationUpdated", handler);
+
+  return () => {
+    window.removeEventListener("notificationUpdated", handler);
+  };
+}, []);
   /* ===================== LOGOUT ===================== */
 //  const handleLogout = async () => {
 //   try {
@@ -161,6 +178,29 @@ const handleSearch = () => {
   if (!searchValue.trim()) return;
   navigate(`/productlist?search=${searchValue}`);
 };
+async function getNotificationCount() {
+    const token = localStorage.getItem("token"); 
+
+  if (!token) {
+    setNotificationCount(0);
+    return;
+  }
+
+  try {
+    const res = await axios.get(
+      "https://api.tokalnaja.com/api/count-unread-notifications",
+      {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
+      }
+    );
+
+    setNotificationCount(res.data.data.unread_count);
+  } catch (err) {
+    console.log(err);
+  }
+}
   return (
     <>
       <div className="sellertn-uppernav">
@@ -200,7 +240,7 @@ const handleSearch = () => {
               EN
             </span> */}
            
-          <i
+          {/* <i
   className="fa fa-bell tn-nav-icon"
   // onClick={() => navigate("/notification")}
 //   onClick={async () => {
@@ -218,8 +258,17 @@ onClick={async () => {
   navigate("/notification");
 }}
   style={{ cursor: "pointer" }}
-></i>
-            {/* 🛒 CART */}
+></i> */}
+<div className="notification-wrapper" onClick={() => navigate("/notification")}>
+  <i className="fa fa-bell tn-nav-icon"></i>
+
+  {notificationCount >= 0 && (
+    <span className="notification-badge">
+      {notificationCount}
+    </span>
+  )}
+</div>
+            {/*  CART */}
             <div
               className="cart-icon-wrapper pt-1"
               onClick={() => navigate("/cart")}

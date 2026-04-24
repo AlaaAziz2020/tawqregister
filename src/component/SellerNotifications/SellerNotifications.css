@@ -1,0 +1,66 @@
+.notifications-page{
+  direction: rtl;
+}
+.notifications-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+/* .detect-btn{
+  direction: rtl;
+} */
+.notification-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-radius: 15px;
+  padding: 15px 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  transition: 0.3s;
+}
+
+.notification-card:hover {
+  transform: translateY(-3px);
+}
+
+.notification-avatar img {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+}
+
+.notification-body {
+  flex: 1;
+  margin: 0 15px;
+}
+
+.notification-body h4 {
+  font-size: 16px;
+  margin: 0;
+  font-weight: bold;
+}
+
+.notification-body p {
+  font-size: 14px;
+  color: #666;
+  margin: 5px 0;
+}
+
+.notification-body .time {
+  font-size: 12px;
+  color: #999;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: #ccc;
+  transition: 0.2s;
+}
+
+.delete-btn:hover {
+  color: red;
+}

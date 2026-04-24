@@ -9,74 +9,66 @@ export default function PaymentResult() {
 
   useEffect(() => {
     async function handlePaymentResult() {
-const query = new URLSearchParams(window.location.search);
+      const query = new URLSearchParams(window.location.search);
 
-const success =
-  query.get("success") ||
-  query.get("status") ||
-  query.get("txn_response_code");
+      const success =
+        query.get("success") ||
+        query.get("status") ||
+        query.get("txn_response_code");
 
-const isSuccess =
-  success === "true" ||
-  success === "TRUE" ||
-  success === "APPROVED";
+      const isSuccess =
+        success === "true" ||
+        success === "TRUE" ||
+        success === "APPROVED" ||
+        success === "SUCCESS" ||
+        success === "1";
+
       const cartId = localStorage.getItem("cartId");
 
-      if (isSuccess  && cartId) {
-        try {
-          await axios.post(
-            `${BaseUrl}user/send-order`,
-            {
-              cart_id: cartId,
-              payment_methode: "visa",
-              source: "web",
-            },
-            {
-              headers: {
-                Authorization: `Bearer ${localStorage.getItem("token")}`,
-                Accept: "application/json",
-              },
-            }
-          );
-        } catch (err) {
-          console.log("Order error:", err.response?.data);
-        }
-      }
+      // ✅ send order once
+      // if (isSuccess && cartId && !localStorage.getItem("orderSent")) {
+      //   try {
+      //     await axios.post(
+      //       `${BaseUrl}user/send-order`,
+      //       {
+      //         cart_id: cartId,
+      //         payment_methode: "visa",
+      //         source: "web",
+      //       },
+      //       {
+      //         headers: {
+      //           Authorization: `Bearer ${localStorage.getItem("token")}`,
+      //           Accept: "application/json",
+      //         },
+      //       }
+      //     );
+
+      //     localStorage.setItem("orderSent", "true"); // 🔥 يمنع التكرار
+      //   } catch (err) {
+      //     console.log("Order error:", err.response?.data);
+      //   }
+      // }
 
       // ✅ UI
-      if (success === "true") {
+      if (isSuccess) {
         Swal.fire({
           title: "تم الدفع بنجاح 🎉",
           text: "شكراً لطلبك ✔️",
           icon: "success",
           confirmButtonText: "عرض الطلبات",
-          showCloseButton: true,
-        }).then((result) => {
-          if (result.isConfirmed) {
-            navigate("/confirmedorders");
-          }
-        });
-      } else if (success === "false") {
-        Swal.fire({
-          title: "فشل الدفع ❌",
-          text: "حاولي مرة أخرى أو اختاري طريقة دفع أخرى",
-          icon: "error",
-          confirmButtonText: "الرجوع للسلة",
-          showCloseButton: true,
-        }).then((result) => {
-          if (result.isConfirmed) {
-            navigate("/cart");
-          }
+        }).then(() => {
+          localStorage.removeItem("cartId");
+          localStorage.removeItem("orderSent");
+          navigate("/confirmedorders");
         });
       } else {
         Swal.fire({
-          title: "جارٍ التحقق...",
-          text: "يرجى الانتظار قليلاً",
-          icon: "info",
-          timer: 2000,
-          showConfirmButton: false,
+          title: "فشل الدفع ❌",
+          text: "حاول مرة أخرى",
+          icon: "error",
+          confirmButtonText: "الرجوع للسلة",
         }).then(() => {
-          navigate("/");
+          navigate("/cart");
         });
       }
     }
@@ -84,5 +76,9 @@ const isSuccess =
     handlePaymentResult();
   }, [navigate]);
 
-  return <h2 className="text-center mt-5">جاري التحقق من الدفع...</h2>;
+  return (
+    <h2 className="text-center mt-5">
+      جاري التحقق من الدفع...
+    </h2>
+  );
 }

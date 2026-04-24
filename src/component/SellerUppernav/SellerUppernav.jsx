@@ -6,6 +6,8 @@ import { useNavigate } from "react-router-dom";
 export default function SellerUppernav() {
   const [showLogout, setShowLogout] = useState(false);
   const [searchValue, setSearchValue] = useState("");
+    const [notificationCount, setNotificationCount] = useState(0);
+  
   const navigate = useNavigate();
 
   const handleSearch = () => {
@@ -37,11 +39,19 @@ export default function SellerUppernav() {
 
           <div className="tn-left-icons">
             {/* <i className="fa fa-bell tn-nav-icon mt-1"></i> */}
-                      <i
-  className="fa fa-bell tn-nav-icon"
+              <div
+  className="notification-wrapper"
   onClick={() => navigate("/seller/sellernotifications")}
-  style={{ cursor: "pointer" }}
-></i>
+  style={{ cursor: "pointer", position: "relative" }}
+>
+  <i className="fa fa-bell tn-nav-icon"></i>
+
+  {notificationCount > 0 && (
+    <span className="notification-badge">
+      {notificationCount}
+    </span>
+  )}
+</div>
 
             <div
               className="logout-wrapper"

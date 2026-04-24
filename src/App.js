@@ -216,11 +216,7 @@ const router = createBrowserRouter([
 // { path: 'canceledorders', element: <ConfirmedOrders defaultStatus="cancel" /> },
 {
   path: 'confirmedorders',
-  element: (
-    <PrivateRoute>
-      <ConfirmedOrders defaultStatus="pending" />
-    </PrivateRoute>
-  )
+  element: <ConfirmedOrders defaultStatus="pending" />
 },
 {
   path: 'shippedorders',
