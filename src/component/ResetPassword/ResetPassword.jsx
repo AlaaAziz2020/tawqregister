@@ -4,6 +4,9 @@ import '../ResetPassword/ResetPassword.css';
 import registerbg from "../../assets/register-bg.png";
 import logo from "../../assets/logo.png";
 import { useNavigate } from "react-router-dom";
+import BuyerServicesUrl from "../../BuyerServicesUrl";
+import { BaseUrl } from "../../App";
+
 
 export default function ResetPassword() {
   const navigate = useNavigate();
@@ -16,7 +19,7 @@ export default function ResetPassword() {
     const email = localStorage.getItem("resetEmail");
     const otp = localStorage.getItem("otpValue");
 
-    axios.post("https://toknagah.viking-iceland.online/api/user/auth/reset-password", {
+    axios.post(BaseUrl + BuyerServicesUrl.ResetPassword, {
       email: email,
       otp: otp,
       new_password: password,

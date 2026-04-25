@@ -19,7 +19,6 @@ export default function Login() {
   const emailRegex =
     /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
-  // 👇 خففناها 6 أرقام بدل 9 بس
   // const passwordRegex = /^\d{6,}$/;
 
   const handleSubmit = async () => {
@@ -153,15 +152,26 @@ if (!password.trim()) {
 // }
 try {
   setLoading(true);
+// const formData = new FormData();
+// formData.append("email", email);
+// formData.append("password", password);
 
-  const response = await axios.post(
-    BaseUrl + BuyerServicesUrl.Login,
-    { email, password }
-  );
+// const response = await axios.post(
+//   BaseUrl + BuyerServicesUrl.Login,
+//   formData,
+//   {
+//     headers: {
+//       Accept: "application/json",
+//     },
+//   }
+// );
+   const response = await axios.post(
+     BaseUrl + BuyerServicesUrl.Login,
+     { email, password }
+   );
 
   const { token, user } = response.data.data;
 
-  // ✅ خزني البيانات
   localStorage.setItem("token", token);
   localStorage.setItem("user", JSON.stringify(user));
   localStorage.setItem("userType", user.type);
