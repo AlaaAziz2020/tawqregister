@@ -8,7 +8,6 @@ import { BaseUrl } from "../../App";
 
 export default function SellerBankAccount() {
   const [beneficiaryType, setBeneficiaryType] = useState("individual");
-  // const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitted, setIsSubmitted] =
   useState(
 localStorage.removeItem("bankSubmitted")
