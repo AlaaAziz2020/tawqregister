@@ -137,3 +137,27 @@
   transform: translateX(-24px);
   background-color: #fff;
 }
+.submit-btn {
+  width: 100%;
+  height: 60px;
+  border: none;
+  border-radius: 14px;
+  background: #0d2d63;
+  color: #fff;
+  font-size: 28px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.submitted-btn {
+  background: #ff5b0a !important;
+  color: #fff;
+}
+.submit-btn {
+  background: #0d2d63;
+}
+
+.submitted-btn {
+  background: #ff5b0a !important;
+}
