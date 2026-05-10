@@ -11,11 +11,8 @@ export default function SellerBankAccount() {
   // const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitted, setIsSubmitted] =
   useState(
-    localStorage.getItem(
-      "bankSubmitted"
-    ) === "true"
-  );
-
+localStorage.removeItem("bankSubmitted")
+  )
   const beneficiaryOptions = [
     { value: "individual", label: "فرد" },
     { value: "company", label: "شركة" },
@@ -674,7 +671,7 @@ console.log({
     ? "قيد المراجعة"
     : "إرسال للمراجعة"}
 </button> */}
-<button
+{/* <button
   className={`submit-btn ${
     isSubmitted ? "submitted-btn" : ""
   }`}
@@ -683,7 +680,15 @@ console.log({
   {isSubmitted
     ? "قيد المراجعة"
     : "إرسال للمراجعة"}
+</button> */}
+<button
+  className={isSubmitted ? "submit-btn submitted-btn" : "submit-btn"}
+  type="submit"
+>
+  {isSubmitted ? "قيد المراجعة" : "إرسال للمراجعة"}
 </button>
+
+
           <p className="note-text">
             ملاحظة: سيتم تفعيل
             السحب/المدفوعات بعد ربط

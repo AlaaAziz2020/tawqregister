@@ -137,7 +137,7 @@
   transform: translateX(-24px);
   background-color: #fff;
 }
-.submit-btn {
+/* .submit-btn {
   width: 100%;
   height: 60px;
   border: none;
@@ -148,16 +148,33 @@
   font-weight: 700;
   cursor: pointer;
   transition: 0.3s;
-}
+} */
 
-.submitted-btn {
+/* .submitted-btn {
   background: #ff5b0a !important;
   color: #fff;
-}
-.submit-btn {
+} */
+/* .submit-btn {
   background: #0d2d63;
+} */
+
+/* .submitted-btn {
+  background: #ff5b0a !important;
+} */
+ .submit-btn {
+     width: 100%;
+    height: 60px;
+    border: none;
+    border-radius: 14px;
+    background: #0d2d63;
+    color: #fff;
+    font-size: 23px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
 }
 
 .submitted-btn {
-  background: #ff5b0a !important;
+  background: #ff5b0a !important; 
+  color: #fff;
 }
