@@ -34,7 +34,10 @@ ShowAdvertisements:"user/products-my-ads",
 // products
  GetProductById: "user/products/{id}",
 //contractpage
-GetPlans:"user/auth/saller-plan-details"
+GetPlans:"user/auth/saller-plan-details",
+// bankaccount
+SellerBank: "user/saller-add-account-details"
+
 
 };
 
