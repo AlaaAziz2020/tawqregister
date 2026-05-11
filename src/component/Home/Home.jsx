@@ -250,129 +250,179 @@ export default function Home() {
     );
   }
 
-  return (
-    <div className="hero-wrapper pt-5 mt-4">
-      <ToastContainer
-        position="bottom-right"
-        autoClose={2000}
-        rtl
-        theme="colored"
-      />
+return (
+  <div className="hero-wrapper pt-5 mt-4">
+    <ToastContainer
+      position="bottom-right"
+      autoClose={2000}
+      rtl
+      theme="colored"
+    />
 
-      <div className="hero-container">
-        <div className="hero-left">
-          {banners.map((img, index) => (
-            <img
-              key={index}
-              src={img}
-              alt="banner"
-              className={`slide-image ${index === current ? "fade-in" : ""}`}
-            />
-          ))}
+    <div className="hero-container">
+      <div className="hero-left">
+        {banners.map((img, index) => (
+          <img
+            key={index}
+            src={img}
+            alt="banner"
+            className={`slide-image ${index === current ? "fade-in" : ""}`}
+          />
+        ))}
+      </div>
+
+      <div className="hero-right">
+        <span className="hero-tag">
+          <img className="lock" src={lock} alt="secure" />
+          <p className="web-text mb-0">
+            أفضل موقع للتسوق الإلكتروني
+          </p>
+        </span>
+
+        <h1 className="hero-heading">
+          أفضل العروض بين يديك
+        </h1>
+
+        <p className="web-order">
+          نوفر لك منتجات متنوعة من أفضل التجار بأفضل الأسعار
+        </p>
+
+        <div className="products-info">
+          <button
+            className="customerbtn"
+            onClick={() => navigate("/productlist")}
+          >
+            تسوق الآن
+          </button>
+
+          <Link
+            className="products-link-anchor"
+            onClick={() => navigate("/productlist")}
+          >
+            عرض الكل
+          </Link>
         </div>
 
-        <div className="hero-right">
-          <span className="hero-tag">
-            <img className="lock" src={lock} alt="secure" />
-            <p className="web-text mb-0">أفضل موقع للتسوق الإلكتروني</p>
-          </span>
+        <div className="home-rating">
+          <div className="icons-stack">
+            <i className="plusicon">+</i>
 
-          <h1 className="hero-heading">أفضل العروض بين يديك</h1>
+            <img
+              src={rateproduct}
+              alt=""
+              className="img-1"
+            />
 
-          <p className="web-order">
-            نوفر لك منتجات متنوعة من أفضل التجار بأفضل الأسعار
-          </p>
+            <img
+              src={rateproduct}
+              alt=""
+              className="img-2"
+            />
 
-          <div className="products-info">
-            <button
-              className="customerbtn"
-              onClick={() => navigate("/productlist")}
-            >
-              تسوق الآن
-            </button>
-
-            <Link
-              className="products-link-anchor"
-              onClick={() => navigate("/productlist")}
-            >
-              عرض الكل
-            </Link>
+            <img
+              src={rateproduct}
+              alt=""
+              className="img-3"
+            />
           </div>
 
-          <div className="home-rating">
-            <div className="icons-stack">
-              <i className="plusicon">+</i>
-              <img src={rateproduct} alt="" className="img-1" />
-              <img src={rateproduct} alt="" className="img-2" />
-              <img src={rateproduct} alt="" className="img-3" />
-            </div>
+          <div className="rate-box-text">
+            <span className="ratemaintext">
+              + 4.9 تقييم
+            </span>
 
-            <div className="rate-box-text">
-              <span className="ratemaintext">+ 4.9 تقييم</span>
-              <p className="rate-sub mb-0">ثقة أكثر من 2000 عميل</p>
-            </div>
+            <p className="rate-sub mb-0">
+              ثقة أكثر من 2000 عميل
+            </p>
           </div>
         </div>
       </div>
+    </div>
 
-      <Categories />
+    <Categories />
 
-      <div className="container">
-        <div className="homeheader d-flex justify-content-between mb-2">
-          <h3 className="fw-bold"> عروض طوق نجاة</h3>
+    <div className="container">
+      <div className="homeheader d-flex justify-content-between mb-2">
+        <h3 className="fw-bold">
+          عروض طوق نجاة
+        </h3>
 
-          <span
-            className="home-view-btn"
-            onClick={() => navigate("/productlist?section=featured")}
-            style={{ cursor: "pointer" }}
-          >
-            رؤية المزيد
-          </span>
-        </div>
+        <span
+          className="home-view-btn"
+          onClick={() =>
+            navigate("/productlist?section=featured")
+          }
+          style={{ cursor: "pointer" }}
+        >
+          رؤية المزيد
+        </span>
+      </div>
 
-        <div className="row">
-          {featuredProducts.map((item) => (
-            <div className="col-md-3 col-sm-6 mb-4" key={item.id}>
+      <div className="row">
+        {featuredProducts.map((item) => {
+          console.log("IMAGES:", item.images);
+          console.log("BASE URL:", BaseUrl);
+          console.log("ITEM:", item);
+
+          return (
+            <div
+              className="col-md-3 col-sm-6 mb-4"
+              key={item.id}
+            >
               <div className="product-card">
                 <div
                   style={{ cursor: "pointer" }}
-                  onClick={() => navigate(`/advertisementdetails/${item.id}`)}
+                  onClick={() =>
+                    navigate(
+                      `/advertisementdetails/${item.id}`
+                    )
+                  }
                 >
                   <div style={imgWrapStyle}>
                     <div
-                      className={`fav-btn ${item.isFavorite ? "active" : ""}`}
-                      onClick={(e) => toggleFavorite(e, item.id, "featured")}
+                      className={`fav-btn ${
+                        item.isFavorite ? "active" : ""
+                      }`}
+                      onClick={(e) =>
+                        toggleFavorite(
+                          e,
+                          item.id,
+                          "featured"
+                        )
+                      }
                     >
                       {item.isFavorite ? "❤" : "♡"}
                     </div>
 
                     <img
+                      // src={
+                      //   item.image?.[0]
+                      //     ? `${BaseUrl}${item.image[0]}`
+                      //     : placeholder
+                      // }
                       src={
-                        item.images?.[0]
-                          ? `${BaseUrl}${item.images[0]}`
-                          : placeholder
-                      }
+  item.image?.[0]?.url
+    ? item.image[0].url
+    : placeholder
+}
                       alt={item.name}
                       style={imgStyle}
                       onError={(e) => {
                         e.target.src = placeholder;
                       }}
                     />
-
-                    <div className="image-error mx-5 mt-4">
-                      <div className="error-box ">
-                        <MdBrokenImage className="error-icon mx-5 px-1" />
-                        <div className="px-2">
-                          <span className="loadingerror"> خطأ أثناء التحميل</span>
-                        </div>
-                      </div>
-                    </div>
                   </div>
 
-                  <h6 className="mt-3">{item.name}</h6>
+                  <h6 className="mt-3">
+                    {item.name}
+                  </h6>
 
                   <p className="product-desc">
-                    {item.description?.split(" ").slice(0, 3).join(" ")}....
+                    {item.description
+                      ?.split(" ")
+                      .slice(0, 3)
+                      .join(" ")}
+                    ....
                   </p>
 
                   <p className="price">
@@ -385,7 +435,9 @@ export default function Home() {
 
                 <button
                   className={`addcart text-white border-0 pt-2 pb-2 mb-3 ${
-                    outOfStock.includes(item.id) ? "cart-disabled" : ""
+                    outOfStock.includes(item.id)
+                      ? "cart-disabled"
+                      : ""
                   }`}
                   disabled={outOfStock.includes(item.id)}
                   onClick={(e) => {
@@ -395,95 +447,131 @@ export default function Home() {
                 >
                   {!checkedStock
                     ? "..."
-                    : item.quantity === 0 || outOfStock.includes(item.id)
+                    : item.quantity === 0 ||
+                      outOfStock.includes(item.id)
                     ? "غير متوفر حالياً"
                     : "أضف الى السلة"}
                 </button>
               </div>
             </div>
-          ))}
-        </div>
+          );
+        })}
+      </div>
+    </div>
+
+    <div className="container mt-5">
+      <div className="d-flex justify-content-between">
+        <h3 className="mb-1 fw-bold">
+          الإقتراحات
+        </h3>
+
+        <span
+          className="home-view-btn"
+          onClick={() =>
+            navigate("/productlist?section=suggestion")
+          }
+          style={{ cursor: "pointer" }}
+        >
+          رؤية المزيد
+        </span>
       </div>
 
-      <div className="container mt-5">
-        <div className="d-flex justify-content-between">
-          <h3 className="mb-1 fw-bold">الإقتراحات</h3>
-          <span
-            className="home-view-btn"
-            onClick={() => navigate("/productlist?section=suggestion")}
-            style={{ cursor: "pointer" }}
+      <div className="row">
+        {products.map((item) => (
+          <div
+            className="col-md-3 col-sm-6 mb-4"
+            key={item.id}
           >
-            رؤية المزيد
-          </span>
-        </div>
-
-        <div className="row">
-          {products.map((item) => (
-            <div className="col-md-3 col-sm-6 mb-4" key={item.id}>
-              <div className="product-card">
-                <div
-                  style={{ cursor: "pointer" }}
-                  onClick={() => navigate(`/advertisementdetails/${item.id}`)}
-                >
-                  <div style={imgWrapStyle}>
-                    <div
-                      className={`fav-btn ${item.isFavorite ? "active" : ""}`}
-                      onClick={(e) => toggleFavorite(e, item.id, "products")}
-                    >
-                      {item.isFavorite ? "❤" : "♡"}
-                    </div>
-
-                    <img
-                      src={
-                        item.images?.[0]
-                          ? `${BaseUrl}${item.images[0]}`
-                          : placeholder
-                      }
-                      alt={item.name}
-                      style={imgStyle}
-                      onError={(e) => {
-                        e.target.src = placeholder;
-                      }}
-                    />
+            <div className="product-card">
+              <div
+                style={{ cursor: "pointer" }}
+                onClick={() =>
+                  navigate(
+                    `/advertisementdetails/${item.id}`
+                  )
+                }
+              >
+                <div style={imgWrapStyle}>
+                  <div
+                    className={`fav-btn ${
+                      item.isFavorite ? "active" : ""
+                    }`}
+                    onClick={(e) =>
+                      toggleFavorite(
+                        e,
+                        item.id,
+                        "products"
+                      )
+                    }
+                  >
+                    {item.isFavorite ? "❤" : "♡"}
                   </div>
 
-                  <h6 className="mt-3 fw-bold pt-1">{item.name}</h6>
-
-                  <p className="product-desc pb-1">
-                    {item.description?.split(" ").slice(0, 3).join(" ")}....
-                  </p>
-
-                  <p className="price pb-2">
-                    {item.priceAfterDiscount > 0
-                      ? item.priceAfterDiscount
-                      : item.price}{" "}
-                    {item.currency_type}
-                  </p>
+                  <img
+                    // src={
+                    //   item.image?.[0]
+                    //     ? `${BaseUrl}${item.image[0]}`
+                    //     : placeholder
+                    // }
+                    src={
+  item.image?.[0]?.url
+    ? item.image[0].url
+    : placeholder
+}
+                    alt={item.name}
+                    style={imgStyle}
+                    onError={(e) => {
+                      e.target.src = placeholder;
+                    }}
+                  />
                 </div>
 
-                <button
-                  className={`addcart text-white border-0 pt-2 pb-2 mb-3 ${
-                    outOfStock.includes(item.id) ? "cart-disabled" : ""
-                  }`}
-                  disabled={outOfStock.includes(item.id)}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    addToCart(item.id);
-                  }}
-                >
-                  {!checkedStock
-                    ? "..."
-                    : item.quantity === 0 || outOfStock.includes(item.id)
-                    ? "غير متوفر حالياً"
-                    : "أضف الى السلة"}
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+                <h6 className="mt-3 fw-bold pt-1">
+                  {item.name}
+                </h6>
 
-      <SuccessPartners />
+                <p className="product-desc pb-1">
+                  {item.description
+                    ?.split(" ")
+                    .slice(0, 3)
+                    .join(" ")}
+                  ....
+                </p>
+
+                <p className="price pb-2">
+                  {item.priceAfterDiscount > 0
+                    ? item.priceAfterDiscount
+                    : item.price}{" "}
+                  {item.currency_type}
+                </p>
+              </div>
+
+              <button
+                className={`addcart text-white border-0 pt-2 pb-2 mb-3 ${
+                  outOfStock.includes(item.id)
+                    ? "cart-disabled"
+                    : ""
+                }`}
+                disabled={outOfStock.includes(item.id)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  addToCart(item.id);
+                }}
+              >
+                {!checkedStock
+                  ? "..."
+                  : item.quantity === 0 ||
+                    outOfStock.includes(item.id)
+                  ? "غير متوفر حالياً"
+                  : "أضف الى السلة"}
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
-  );
+
+    <SuccessPartners />
+  </div>
+);
 }
