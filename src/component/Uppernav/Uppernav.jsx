@@ -7,6 +7,7 @@ import { BaseUrl } from "../../App";
 import BuyerServicesUrl from "../../BuyerServicesUrl";
 import { getMyToken } from "../../getToken";
 
+
 export default function Uppernav() {
   const [showLogout, setShowLogout] = useState(false);
   
@@ -17,73 +18,20 @@ export default function Uppernav() {
   const navigate = useNavigate();
 
   /* ===================== SEARCH ===================== */
-//   useEffect(() => {
-//   const handleCartUpdate = (e) => {
-//     setCartCount(e.detail);
-//   };
 
-//   window.addEventListener("cartUpdated", handleCartUpdate);
 
-//   return () =>
-//     window.removeEventListener("cartUpdated", handleCartUpdate);
-// }, []);
-// useEffect(() => {
-//   const token = localStorage.getItem("token");
-
-//   if (!token || token === "undefined" || token === "null") {
-//     setCartCount(0);
-//     return;
-//   }
-
-//   const fetchCartCount = async () => {
-//     try {
-//       const res = await axios.get(`${BaseUrl}${BuyerServicesUrl.ShowCart}`, {
-//         headers: {
-//           Authorization: `Bearer ${token}`,
-//           Accept: "application/json",
-//         },
-//       });
-
-//       const items = res.data?.data?.items || [];
-
-//       const totalQty = items.reduce(
-//         (sum, item) => sum + Number(item.quantity || 0),
-//         0
-//       );
-
-//       setCartCount(totalQty);
-//     } catch (err) {
-//       setCartCount(0);
-//     }
-//   };
-
-//   fetchCartCount();
-
-//   const handleCartUpdate = () => {
-//     fetchCartCount();
-//   };
-
-//   window.addEventListener("cartUpdated", handleCartUpdate);
-
-//   return () => {
-//     window.removeEventListener("cartUpdated", handleCartUpdate);
-//   };
-// }, []);
 useEffect(() => {
   const fetchCartCount = async () => {
     const token = localStorage.getItem("token");
 
-    // if (!token || token === "undefined" || token === "null") {
-    //   setCartCount(0);
-    //     getNotificationCount();
-    //   return;
-    // }
-    
-if (!token || token === "undefined" || token === "null") {
-  setCartCount(0);
-  setNotificationCount(0); // getNotificationCount
-  return;
-}
+    if (!token || token === "undefined" || token === "null") {
+      setCartCount(0);
+      setNotificationCount(0);
+      return;
+    }
+
+    getNotificationCount();
+
     try {
       const res = await axios.get(`${BaseUrl}${BuyerServicesUrl.ShowCart}`, {
         headers: {
@@ -93,34 +41,27 @@ if (!token || token === "undefined" || token === "null") {
       });
 
       const items = res.data?.data?.items || [];
-      // const items = res.data?.data?.items || [];
-setCartCount(items.length);
-      // const totalQty = items.reduce(
-      //   (sum, item) => sum + Number(item.quantity || 0),
-      //   0
-      // );
+      setCartCount(items.length);
 
-      // setCartCount(totalQty);
     } catch (err) {
       if (err.response?.status === 404) {
         setCartCount(0);
         return;
       }
-
       setCartCount(0);
     }
   };
 
   fetchCartCount();
 
-  // const handler = () => fetchCartCount();
-const handler = (e) => {
-  if (e.detail === "increment") {
-    setCartCount((prev) => prev + 1); 
-  } else {
-    fetchCartCount();
-  }
-};
+  const handler = (e) => {
+    if (e.detail === "increment") {
+      setCartCount((prev) => prev + 1);
+    } else {
+      fetchCartCount();
+    }
+  };
+
   window.addEventListener("cartUpdated", handler);
   window.addEventListener("authChanged", handler);
 
@@ -129,6 +70,7 @@ const handler = (e) => {
     window.removeEventListener("authChanged", handler);
   };
 }, []);
+
 useEffect(() => {
   getNotificationCount();
 
@@ -178,27 +120,56 @@ const handleSearch = () => {
   if (!searchValue.trim()) return;
   navigate(`/productlist?search=${searchValue}`);
 };
-async function getNotificationCount() {
-    const token = localStorage.getItem("token"); 
+// async function getNotificationCount() {
+//     const token = localStorage.getItem("token"); 
 
-  if (!token) {
-    setNotificationCount(0);
-    return;
-  }
+//   if (!token) {
+//     setNotificationCount(0);
+//     return;
+//   }
+
+//   try {
+//     const res = await axios.get(
+//       "https://api.tokalnaja.com/api/count-unread-notifications",
+//       {
+//         headers: {
+//           Authorization: `Bearer ${localStorage.getItem("token")}`,
+//         },
+//       }
+//     );
+
+//     setNotificationCount(res.data.data.unread_count);
+//   } catch (err) {
+//     console.log(err);
+//   }
+// }
+
+async function getNotificationCount() {
+  const token = localStorage.getItem("token");
+
+  if (!token) return;
 
   try {
     const res = await axios.get(
-      "https://api.tokalnaja.com/api/count-unread-notifications",
+      BaseUrl + BuyerServicesUrl.GetCountNotification,
       {
         headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
+          Authorization: `Bearer ${token}`,
         },
       }
     );
 
-    setNotificationCount(res.data.data.unread_count);
+    console.log("🔔 SELLER COUNT:", res.data);
+
+    setNotificationCount(
+      res.data?.data?.count || 0
+    );
+
   } catch (err) {
-    console.log(err);
+    console.log(
+      "❌ SELLER COUNT ERROR:",
+      err.response?.data || err.message
+    );
   }
 }
   return (

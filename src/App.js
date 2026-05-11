@@ -25,6 +25,7 @@ import ProductDetails from './component/ProductDetails/ProductDetails';
 import SellerProductDetails from './component/SellerProductDetails/SellerProductDetails';
 
 import AddAdvertisement from './component/AddAdvertisement/AddAdvertisement';
+
 import FinancialReports from './component/FinancialReports/FinancialReports';
 import MysecodStore from './component/MysecodStore/MysecodStore';
 import AdverisementDetails from './component/AdvertisementDetails/AdvertisementDetails';
@@ -168,6 +169,7 @@ import { messaging } from "./firebase";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import PaymentResult from './component/PaymentResult/PaymentResult';
+import EditAdvertisement from './component/EditAdvertisement/EditAdvertisement';
 export const BaseUrl = "https://api.tokalnaja.com/api/";
 const router = createBrowserRouter([
   {
@@ -205,6 +207,7 @@ const router = createBrowserRouter([
       { path: 'neworders', element: <NewOrders /> },
       { path: 'canceledordersdetails', element: <CanceledOrdersDetails /> },
       { path: 'addadvertisement', element: <AddAdvertisement /> },
+{ path: "editad/:id", element: <EditAdvertisement /> },
       { path: 'financialreports', element: <FinancialReports /> },
       { path: 'mysecondstore', element: <MysecodStore /> },
       { path: 'advertisementdetails/:id', element: <AdverisementDetails /> },

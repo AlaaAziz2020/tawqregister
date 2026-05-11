@@ -11,6 +11,10 @@ const BuyerServicesUrl = {
   // notifications
   Notifications: "register-device-token",
   GetNotifications:"notifications",
+  GetReadNotification:"read-notifications",
+  GetCountNotification:"count-unread-notifications",
+  // DeleteNotification:"delete-notifications/{id}",
+  DeleteNotification: "delete-notifications",
   //categories
   GetCategory: "user/categories",
   //Product
@@ -21,7 +25,7 @@ const BuyerServicesUrl = {
 
   RateProduct:"user/products/{id}/add-rate",
   AddProductToFavorites:"user/products/{id}/favorite",
-  // Marketing ✅
+  // Marketing 
   Marketing: "user/marketing",
   // Support
 GetAllCharity: "user/get-charity",
@@ -51,6 +55,14 @@ RemoveCart:"user/remove-from-cart",
 //Adds
 AddAdvertisement:"user/products/create-ad",
 ShowAdvertisements:"user/products-my-ads",
+UpdateAdvertisement:"user/products/update-ad/{id}",
+
+// DeleteAdvertisement:"user/delete-ad/{id}",
+
+AddImageAds: "user/add-image-ads/{id}",
+EditImageAds: "user/edit-image-ads/{id}",
+DeleteImageAds: "user/delete-image-ads/{id}",
+DeleteAdvertisement:"user/products/delete-ad/{id}",
 // Profile
 ShowProfile: "user/show-profile",
 UpdateProfile: "user/update-profile",

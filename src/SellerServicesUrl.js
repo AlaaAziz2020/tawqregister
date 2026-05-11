@@ -18,8 +18,11 @@ OrderDetails: "saller/order-details",
   // notifications
   SellerNotifications: "register-device-token",
   GetSellerNotifications:"notifications",
+  GetSellerReadNotification:"read-notifications",
+  GetSellerCountNotification:"count-unread-notifications",
+  // DeleteNotification:"delete-notifications/{id}",
+  SellerDeleteNotification: "delete-notifications",
   
-
   //Home
     SellerHome: "user/home",
     // support

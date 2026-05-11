@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
 import "../AdvertisementDetails/AdvertisementDetails.css";
 import emptycart from "../../assets/empty-cart.png"
@@ -16,6 +16,7 @@ import { BaseUrl } from "../../App";
 import BuyerServicesUrl from "../../BuyerServicesUrl";
 import { toast } from "react-toastify";
 
+
 export default function AdvertisementDetails() {
   const { id } = useParams();
   const [ad, setAd] = useState(null);
@@ -23,7 +24,9 @@ export default function AdvertisementDetails() {
   const [userRate, setUserRate] = useState(0); 
   const [rating, setRating] = useState(0);
 const [loading, setLoading] = useState(true);
+const navigate = useNavigate()
 
+const [showDeleteModal, setShowDeleteModal] = useState(false);
 
   // Fetch product by ID
 useEffect(() => {
@@ -167,6 +170,32 @@ const isOutOfStock =
   ad.status === "out_of_stock" ||
   ad.status === "out of stock" ||
   ad.status === "unavailable";
+
+
+  const handleDeleteAd = async () => {
+    console.log("DELETE CLICKED");
+  const token = localStorage.getItem("token");
+
+  try {
+    await axios.delete(
+      BaseUrl +
+        BuyerServicesUrl.DeleteAdvertisement.replace("{id}", id),
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    toast.success("تم حذف الإعلان بنجاح");
+
+    navigate("/myadvertisements");
+  } catch (err) {
+    console.log(err);
+
+    toast.error("حدث خطأ أثناء حذف الإعلان");
+  }
+};
   return (
     
     <div className="dproduct-page mb-5 pb-5 container c">
@@ -182,7 +211,7 @@ const isOutOfStock =
         <img
   src={
     images.length > 0
-      ? images[currentIndex]
+      ? images[currentIndex]?.url
       : placeholder
   }
   alt={ad.name}
@@ -237,7 +266,7 @@ const isOutOfStock =
       </div>
 
       {/* ===== SHIPPING / INSTALLMENT ===== */}
-      <div className="big-cart d-flex align-items-center">
+      {/* <div className="big-cart d-flex align-items-center">
         <div className="first-cart">
           <img src={international} alt="" />
           <span className="text-white d-block">
@@ -245,15 +274,36 @@ const isOutOfStock =
           </span>
         </div>
 
-        {/* {ad.is_installment === 1 && ( */}
+
         <div className="second-cart">
   <img src={installement} alt="installment" />
   <span className="text-white d-block">
     {Number(ad?.is_installment) === 1 ? "متاح تقسيط" : "لا يوجد تقسيط"}
   </span>
 </div>
-        {/* )} */}
-      </div>
+       
+      </div> */}
+
+      <div className="ads-actions">
+  {/* <button className="edit-ad-btn" onClick={() =>(`/editad/${id}`)}> */}
+    <button
+  className="edit-ad-btn"
+  onClick={() => navigate(`/editad/${id}`)}
+>
+    تعديل
+    <i className="fa fa-pencil"></i>
+  </button>
+
+<button
+  className="delete-ad-btn"
+  onClick={() =>{
+  console.log("OPEN MODAL");
+    setShowDeleteModal(true)}}
+
+>   حذف
+    <i className="fa fa-trash"></i>
+  </button>
+</div>
 
       {/* ===== STORE CARD ===== */}
       <div className="product-bottom-box mt-5 mb-5">
@@ -308,8 +358,10 @@ const isOutOfStock =
       ★
     </span>
   ))}
+  
 </div>
 {/* ===== ADD TO CART BUTTON ===== */}
+
 
         {/* <p className="text-muted small mt-2">
           إجمالي التقييمات: {ad.total_rate || 0}
@@ -330,6 +382,36 @@ const isOutOfStock =
   {isOutOfStock ? "غير متوفر حالياً" : "أضف للسلة"}
 </button>
 </div>
+{showDeleteModal && (
+  <div className="delete-modal-overlay">
+    <div className="delete-modal-box">
+
+      <div className="warning-icon">
+        <i className="fa fa-exclamation-triangle"></i>
+      </div>
+
+      <h3>حذف</h3>
+
+      <p>هل أنت متأكد من حذف الإعلان نهائياً؟</p>
+
+      <div className="delete-modal-actions">
+
+   <button onClick={handleDeleteAd} className="confirm-delete-btn">
+  تأكيد الحذف
+</button>
+
+
+        <button
+          className="cancel-delete-btn"
+          onClick={() => setShowDeleteModal(false)}
+        >
+          إلغاء
+        </button>
+
+      </div>
+    </div>
+  </div>
+)}
     </div>
   );
 }

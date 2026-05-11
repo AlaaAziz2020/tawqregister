@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import "./SellerBankAccount.css";
 import axios from "axios";
 import SellerServicesUrl from "../../SellerServicesUrl";
@@ -6,12 +6,15 @@ import Select from "react-select";
 import countryList from "react-select-country-list";
 import { BaseUrl } from "../../App";
 
+
 export default function SellerBankAccount() {
   const [beneficiaryType, setBeneficiaryType] = useState("individual");
-  const [isSubmitted, setIsSubmitted] =
-  useState(
-localStorage.removeItem("bankSubmitted")
-  )
+  const [loaded, setLoaded] = useState(false);
+
+ const [isSubmitted, setIsSubmitted] = useState(
+   localStorage.getItem("bankSubmitted") === "true"
+ );
+// const [isSubmitted, setIsSubmitted] = useState(false);
   const beneficiaryOptions = [
     { value: "individual", label: "فرد" },
     { value: "company", label: "شركة" },
@@ -51,6 +54,14 @@ const [accountNumber, setAccountNumber] = useState(
       }))
       .sort((a, b) => a.label.localeCompare(b.label, "ar"));
   }, []);
+//   useEffect(() => {
+//   const submitted =
+//     localStorage.getItem("bankSubmitted");
+
+//   if (submitted === "true") {
+//     setIsSubmitted(true);
+//   }
+// }, []);
 
   // ================= VALIDATION =================
 
@@ -256,11 +267,14 @@ console.log({
         response.data?.message
       );
 
-      setIsSubmitted(true);
-      localStorage.setItem(
-  "bankSubmitted",
-  "true"
-);
+if (response.data.status === 200) {
+  setIsSubmitted(true)
+
+  localStorage.setItem(
+    "bankSubmitted",
+    "true"
+  )
+}
     } catch (error) {
       console.log(
         "ERROR FULL:",
@@ -681,10 +695,16 @@ console.log({
     : "إرسال للمراجعة"}
 </button> */}
 <button
-  className={isSubmitted ? "submit-btn submitted-btn" : "submit-btn"}
+  className={
+    isSubmitted
+      ? "submit-btn submitted-btn"
+      : "submit-btn"
+  }
   type="submit"
 >
-  {isSubmitted ? "قيد المراجعة" : "إرسال للمراجعة"}
+  {isSubmitted
+    ? "قيد المراجعة"
+    : "إرسال للمراجعة"}
 </button>
 
 

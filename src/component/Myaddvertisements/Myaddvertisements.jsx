@@ -95,6 +95,7 @@ let link = `/advertisementdetails/${item.id}`;
               className="related-card"
               key={item.id}
             >
+
               
               {/* <img src={item.image[0]} alt={item.name} /> */}
               {/* <img
@@ -105,7 +106,7 @@ let link = `/advertisementdetails/${item.id}`;
   }
   alt={item.name}
 /> */}
-<img
+{/* <img
   src={
     Array.isArray(item.image) && item.image.length > 0
       ? item.image[0]
@@ -118,6 +119,14 @@ let link = `/advertisementdetails/${item.id}`;
     e.target.onerror = null;
     e.target.src = placeholder;
   }}
+/> */}
+<img
+  src={
+    Array.isArray(item.image) && item.image.length > 0
+      ? item.image[0].url
+      : placeholder
+  }
+  alt={item.name}
 />
 
               <h4>{item.name}</h4>

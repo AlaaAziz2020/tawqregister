@@ -17,7 +17,7 @@ const [selectedCategoryId, setSelectedCategoryId] = useState("");
     const files = Array.from(e.target.files);
 
     if (files.length + images.length > 10) {
-      toast.warning("الحد الأقصى للصور هو 10 ⚠️");
+      toast.warning("الحد الأقصى للصور هو 10 ");
       return;
     }
 
