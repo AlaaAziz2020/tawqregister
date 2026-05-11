@@ -39,8 +39,9 @@ ShowAdvertisements:"user/products-my-ads",
 //contractpage
 GetPlans:"user/auth/saller-plan-details",
 // bankaccount
-SellerBank: "user/saller-add-account-details"
-
+SellerBank: "user/saller-add-account-details",
+// financial 
+SellerFinancialAccounts:"saller/financial-accounts-list"
 
 };
 

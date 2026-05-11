@@ -1,19 +1,40 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Container } from "react-bootstrap";
+import axios from "axios";
 import "./SellerFinancialReports.css";
+import { BaseUrl } from "../../App";
 
 export default function SellerFinancialReports() {
 
-  // Fake data (مؤقت لحد ما يجي API)
-  const fakeReports = [
-    { order_id: 2450, amount: 150, code: 4444, quantity: 1, status: "مكتمل", date: "2025/12/10" },
-    { order_id: 2450, amount: 150, code: 4444, quantity: 1, status: "مكتمل", date: "2025/12/10" },
-    { order_id: 2450, amount: 150, code: 4444, quantity: 1, status: "مكتمل", date: "2025/12/10" },
-    { order_id: 2450, amount: 150, code: 4444, quantity: 1, status: "مكتمل", date: "2025/12/10" },
-    { order_id: 2450, amount: 150, code: 4444, quantity: 1, status: "مكتمل", date: "2025/12/10" },
-    { order_id: 2450, amount: 150, code: 4444, quantity: 1, status: "مكتمل", date: "2025/12/10" },
-    { order_id: 2450, amount: 150, code: 4444, quantity: 1, status: "مكتمل", date: "2025/12/10" },
-  ];
+  const [reports, setReports] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  async function getFinancialReports() {
+    try {
+      const token = localStorage.getItem("token");
+
+      const res = await axios.get(
+        `${BaseUrl}/saller/financial-accounts-list-details`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      console.log("FINANCIAL REPORTS:", res.data);
+
+      setReports(res.data.data || []);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    getFinancialReports();
+  }, []);
 
   return (
     <Container className="reports-page">
@@ -26,37 +47,55 @@ export default function SellerFinancialReports() {
       {/* ===== Table ===== */}
       <div className="table-wrapper">
 
-   <table className="finance-table">
-        
-        <thead>
-          <tr className="tableheading">
-            <th>رقم الطلب</th>
-            <th>المبلغ</th>
-            <th>الكود</th>
-            <th>الكمية</th>
-            <th>الحالة</th>
-            <th>التاريخ</th>
-          </tr>
-        </thead>
+        <table className="finance-table">
 
-        <tbody>
-          {fakeReports.map((item, index) => (
-            <tr key={index}>
-              <td>{item.order_id}</td>
-              <td> {item.amount}$</td>
-              <td>{item.code}</td>
-              <td>{item.quantity}</td>
-              <td className="status">{item.status}</td>
-              <td>{item.date}</td>
+          <thead>
+            <tr className="tableheading">
+              <th>رقم الطلب</th>
+              <th>المبلغ</th>
+              <th>عدد المنتجات</th>
+              <th>حالة الدفع</th>
+              <th>التاريخ</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+
+          <tbody>
+
+            {loading ? (
+              <tr>
+                <td colSpan="5">Loading...</td>
+              </tr>
+            ) : reports.length > 0 ? (
+              reports.map((item, index) => (
+                <tr key={index}>
+                  <td>{item.order_number}</td>
+
+                  <td className="amount">
+                    {item.final_total} ر.س
+                  </td>
+
+                  <td>{item.count_items}</td>
+
+                  <td className="status">
+                    {item.is_paid === 1 ? "مدفوع" : "غير مدفوع"}
+                  </td>
+
+                  <td>{item.created_at}</td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td colSpan="5">لا توجد بيانات</td>
+              </tr>
+            )}
+
+          </tbody>
+        </table>
       </div>
-   
-              <button className="print-btn text-white ">طباعة </button>
 
-
+      <button className="print-btn text-white">
+        طباعة
+      </button>
 
     </Container>
   );
