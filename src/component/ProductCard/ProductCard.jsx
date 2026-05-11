@@ -10,9 +10,21 @@ import { toast } from "react-toastify";
 export default function ProductCard({ product }) {
   const navigate = useNavigate();
 
-  const [imgSrc, setImgSrc] = useState(
-    product?.images?.length > 0 ? product.images[0] : placeholder
-  );
+  // const [imgSrc, setImgSrc] = useState(
+  //   product?.image?.length > 0 ? product.image[0].url : placeholder
+    
+  // );
+  // const imgSrc =
+  // product?.image?.[0]?.url || placeholder;
+  // const imgSrc =
+  // product?.image?.[0]?.url ||
+  // product?.image ||
+  // placeholder;
+  const imgSrc =
+  product?.image?.url || placeholder;
+
+console.log("IMAGE URL:", imgSrc);
+// console.log(product.image[0].url);
 
   const [isFavorite, setIsFavorite] = useState(product?.isFavorite || false);
 
@@ -111,7 +123,7 @@ export default function ProductCard({ product }) {
       console.error(err.response?.data || err);
     }
   };
-
+console.log(product);
   return (
     <div
       className="product-card"
@@ -130,7 +142,10 @@ export default function ProductCard({ product }) {
           src={imgSrc}
           alt={name}
           className="product-img"
-          onError={() => setImgSrc(placeholder)}
+          // onError={() => setImgSrc(placeholder)}
+          onError={(e) => {
+  e.target.src = placeholder;
+}}
         />
       </div>
 

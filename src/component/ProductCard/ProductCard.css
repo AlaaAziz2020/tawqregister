@@ -132,6 +132,17 @@
     font-weight: 600;
     /* margin: 0px 0 8px; */
 }
+.product-img{
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+.img-wrapper{
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+}
 /* Responsive Grid Logic */
 @media (max-width: 768px) {
   .product-card { max-width: 48%; }
