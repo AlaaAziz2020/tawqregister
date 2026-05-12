@@ -12,6 +12,13 @@ import { BaseUrl } from "../../App";
 import SellerServicesUrl from "../../SellerServicesUrl";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { useRef, useMemo } from "react";
+import {
+  defaultCountries,
+  parseCountry,
+  FlagImage,
+} from "react-international-phone";
+import "react-international-phone/style.css";
 
 export default function SellerProfileAccount() {
   const token = localStorage.getItem("token");
@@ -27,6 +34,15 @@ export default function SellerProfileAccount() {
   const [errors, setErrors] = useState({});
     const [preview, setPreview] = useState(avatarImg);
     const [imageFile, setImageFile] = useState(null);
+    const dropdownRef = useRef(null);
+
+const countries = useMemo(
+  () => defaultCountries.map(parseCountry),
+  []
+);
+
+const [isOpen, setIsOpen] = useState(false);
+const [selectedIso2, setSelectedIso2] = useState("sa");
   
 
   // ================= GET PROFILE =================
@@ -51,6 +67,15 @@ export default function SellerProfileAccount() {
         setCountry(data.country || "");
         setPhone(data.phone || "");
         setCode(data.code_phone || "+966");
+        const dialCode = String(data.code_phone || "966");
+
+const matchedCountry = countries.find(
+  (c) => c.dialCode === dialCode.replace("+", "")
+);
+
+if (matchedCountry) {
+  setSelectedIso2(matchedCountry.iso2);
+}
           if (data.image) setPreview(data.image);
               } catch (err) {
                 console.error(err.response?.data || err);
@@ -269,7 +294,7 @@ const validate = () => {
                 {/* PHONE */}
                 <div className="form-group">
                   <label className="fw-bolder mb-2">رقم الهاتف</label>
-                  <div className="phone-row">
+                  {/* <div className="phone-row">
                     <input
                       type="tel"
                       className="phone-number-input"
@@ -288,7 +313,61 @@ const validate = () => {
                       <option value="+962">+962</option>
                       <option value="+974">+974</option>
                     </select>
-                  </div>
+                  </div> */}
+                  <div className="regphone-row">
+  <div className="code-dropdown" ref={dropdownRef}>
+    <button
+      type="button"
+      className="code-dropdown-btn"
+      onClick={() => setIsOpen((v) => !v)}
+    >
+      <span className="code-flag">
+        <FlagImage iso2={selectedIso2} />
+      </span>
+
+      <span className="code-dial">{code}</span>
+
+      <span className="code-arrow">▾</span>
+    </button>
+
+    {isOpen && (
+      <div className="code-dropdown-menu">
+        {countries.map((c) => (
+          <button
+            type="button"
+            key={c.iso2}
+            className="code-item"
+            onClick={() => {
+              setSelectedIso2(c.iso2);
+              setCode(`+${c.dialCode}`);
+              setIsOpen(false);
+            }}
+          >
+            <span className="code-flag">
+              <FlagImage iso2={c.iso2} />
+            </span>
+
+            <span className="code-dial">
+              +{c.dialCode}
+            </span>
+
+            <span className="code-name">
+              {c.name}
+            </span>
+          </button>
+        ))}
+      </div>
+    )}
+  </div>
+
+  <input
+    type="tel"
+    className="form-control phone-number-input text-end"
+    placeholder="ادخل رقم الجوال"
+    value={phone}
+    onChange={(e) => setPhone(e.target.value)}
+  />
+</div>
                   {errors.phone && <p className="text-danger">{errors.phone}</p>}
                 </div>
 

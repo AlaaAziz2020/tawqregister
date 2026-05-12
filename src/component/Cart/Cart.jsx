@@ -33,8 +33,9 @@ export default function Cart() {
           Accept: "application/json",
         },
       });
-      console.log(cart);
-      setCart(res.data.data);
+      // console.log(cart);
+      console.log(res.data.data);
+setCart(res.data.data);
     } catch (err) {
       console.error("Fetch cart error:", err.response?.data || err);
     } finally {
@@ -139,7 +140,8 @@ export default function Cart() {
     );
   }
 
-  const currency = cart.items?.[0]?.product_currency || "";
+  // const currency = cart.items?.[0]?.product_currency || "";
+  const currency = "ريال";
 
   const subtotal = cart.items.reduce((sum, item) => {
     const unitPrice = Number(
@@ -180,7 +182,8 @@ export default function Cart() {
                   <h4>{item.product_name}</h4>
 
                   <p className="price">
-                    {unitPrice} {item.product_currency}
+                    {/* {unitPrice} {item.product_currency} */}
+                    {unitPrice} ريال
                   </p>
                 </div>
 
@@ -205,7 +208,8 @@ export default function Cart() {
                 </div>
 
                 <div className="item-total">
-                  {rowTotal} {item.product_currency}
+                  {/* {rowTotal} {item.product_currency} */}
+                  {rowTotal} ريال
                 </div>
 
                 <button
@@ -254,9 +258,20 @@ export default function Cart() {
 
     localStorage.setItem("cartId", cart.cart_id);
 
+    // navigate("/payment", {
+    //   state: { cartId: cart.cart_id },
+    // });
     navigate("/payment", {
-      state: { cartId: cart.cart_id },
-    });
+  state: {
+    cartId: cart.cart_id,
+    subtotal,
+    shipping,
+    finalTotal,
+    itemsCount: cart.items.length,
+         cartItems: cart.items,
+
+  },
+});
   }}
 >
             التحويل للدفع

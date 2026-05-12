@@ -246,7 +246,7 @@ export default function SellerrRegister() {
                   onChange={(e) => {
                     setPhone(e.target.value);
                     setErrors((prev) => ({ ...prev, phone: "" }));
-                     handleFieldChange("phonr", e.target.value);
+                     handleFieldChange("phone", e.target.value);
                   }}
                   placeholder="ادخل رقم الجوال"
                   inputMode="numeric"
