@@ -1,4 +1,4 @@
-.bank-content{
+/* .bank-content{
   background: #fff;
   padding: 20px;
   direction: rtl;
@@ -79,7 +79,7 @@
   align-items: center;
   width: 100%;
   margin: 28px 0;
-}
+} */
 
 /* .swift-row label:first-child {
   font-size: 20px;
@@ -87,7 +87,7 @@
   color: #111;
 } */
 
-.swift-row label {
+/* .swift-row label {
   font-size: 20px;
   font-weight: 700;
   margin: 0;
@@ -136,7 +136,7 @@
 .switch input:checked + .slider:before {
   transform: translateX(-24px);
   background-color: #fff;
-}
+} */
 /* .submit-btn {
   width: 100%;
   height: 60px;
@@ -161,7 +161,7 @@
 /* .submitted-btn {
   background: #ff5b0a !important;
 } */
- .submit-btn {
+ /* .submit-btn {
   width: 100%;
   height: 60px;
   border: none;
@@ -194,4 +194,151 @@
 .submit-btn.submitted-btn {
   background-color: #ff5b0a !important;
   color: #fff !important;
+} */
+ .bank-account-preview{
+  border:1px solid #ddd;
+  border-radius:14px;
+  padding:18px;
+  font-size:28px;
+  font-weight:bold;
+  background:#fff;
+}
+
+/* .edit-btn,
+.save-btn{
+  background:#173b7a;
+  color:#fff;
+  border:none;
+  border-radius:12px;
+  padding:14px;
+  width:100%;
+}
+
+.cancel-btn{
+  background:#fff;
+  color:red;
+  border:1px solid red;
+  border-radius:12px;
+  padding:14px;
+  width:100%;
+}
+
+.success-msg{
+  color:rgb(48, 167, 48);
+  text-align:center;
+  margin-top:12px;
+} */
+ .edit-btn,
+.save-btn,
+.cancel-btn{
+  height: 58px;
+  border-radius: 14px;
+  font-size: 22px;
+  font-weight: 700;
+  width: 100%;
+  border: none;
+}
+
+.edit-btn,
+.save-btn{
+  background:#173b7a;
+  color:#fff;
+}
+
+.cancel-btn{
+  background:#fff;
+  color:red;
+  border:1px solid red;
+}
+
+.bank-account-preview{
+  border:1px solid #ddd;
+  border-radius:14px;
+  padding:18px;
+  font-size:28px;
+  font-weight:bold;
+  background:#fff;
+  margin-bottom:16px;
+}
+
+.success-msg{
+  color:rgb(48, 167, 48);
+  text-align:center;
+  margin-top:12px;
+}
+
+.error-text{
+  color:rgb(212, 30, 30);
+  font-size:14px;
+  margin-top:8px;
+  display:block;
+}
+.bank-input input{
+  width:89%;
+  height:53px;
+  border:1px solid #ddd;
+  border-radius:14px;
+  padding:0 20px;
+  font-size:26px;
+  outline:none;
+}
+.save-btn,
+.cancel-btn{
+  flex:1;
+}
+.success-modal-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  backdrop-filter: blur(3px);
+}
+
+.success-modal{
+  width: 420px;
+  background: #fff;
+  border-radius: 24px;
+  padding: 40px 30px;
+  text-align: center;
+  animation: modalPop .3s ease;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+}
+
+.success-modal h3{
+  font-size: 30px;
+  font-weight: 700;
+  color: #173b7a;
+  margin-bottom: 28px;
+  line-height: 1.8;
+}
+
+.success-modal button{
+  width: 100%;
+  height: 58px;
+  border: none;
+  border-radius: 14px;
+  background: #173b7a;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.success-modal button:hover{
+  background: #0f2d61;
+}
+
+@keyframes modalPop{
+  from{
+    transform: scale(.8);
+    opacity: 0;
+  }
+
+  to{
+    transform: scale(1);
+    opacity: 1;
+  }
 }

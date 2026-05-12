@@ -8,6 +8,8 @@ import SellerServicesUrl from "../../SellerServicesUrl";
 export default function SellerContractPage() {
 
   const [activeTab, setActiveTab] = useState("contract");
+  const [period, setPeriod] = useState(3);
+const [agreeRenew, setAgreeRenew] = useState(false);
 
   // const sellerToken = localStorage.getItem("seller_token");
 
@@ -15,28 +17,74 @@ export default function SellerContractPage() {
   const [endDate, setEndDate] = useState("");
   const [loading, setLoading] = useState(false);
 const [renewLoading, setRenewLoading] = useState(false);
-const [showRenewModal, setShowRenewModal] = useState(false);
+// const [showRenewModal, setShowRenewModal] = useState(false);
 const [rates, setRates] = useState([]);
 const [average, setAverage] = useState(0);
   /* ===== FETCH PLAN DETAILS ===== */
    const token = localStorage.getItem("token");
 
+// const handleRenew = async () => {
+//   try {
+//     setRenewLoading(true);
+
+//     const res = await axios.get(
+//       BaseUrl + SellerServicesUrl.GetPlans,
+//       {
+//         headers: {
+//           Accept: "application/json",
+//           Authorization: `Bearer ${token}`,
+//         },
+//       }
+//     );
+
+//     if (res.data?.status === 200) {
+//       setShowRenewModal(true);
+//     }
+
+//   } catch (err) {
+//     console.log("RENEW ERROR", err);
+//   } finally {
+//     setRenewLoading(false);
+//   }
+// };
+
 const handleRenew = async () => {
   try {
     setRenewLoading(true);
 
-    const res = await axios.get(
-      BaseUrl + SellerServicesUrl.GetPlans,
+    const res = await axios.post(
+      BaseUrl + "user/auth/saller-renew-plan",
+      {
+
+  period: Number(period),
+  platform: "web",
+
+      },
       {
         headers: {
-          Accept: "application/json",
           Authorization: `Bearer ${token}`,
+          Accept: "application/json",
         },
       }
     );
 
+    console.log("RENEW RESPONSE", res.data);
+
     if (res.data?.status === 200) {
-      setShowRenewModal(true);
+
+      const checkoutUrl =
+        res.data?.data?.checkout_url;
+        console.log(res.data);
+
+      if (checkoutUrl) {
+        window.location.href =
+          checkoutUrl;
+      }
+      
+        else {
+  alert("لم يتم الحصول على رابط الدفع");
+
+      }
     }
 
   } catch (err) {
@@ -45,6 +93,7 @@ const handleRenew = async () => {
     setRenewLoading(false);
   }
 };
+
 useEffect(() => {
   const fetchPlan = async () => {
     try {
@@ -175,21 +224,58 @@ useEffect(() => {
                   </span>
                 </div>
               </div>
+<div className="renew-check">
+    <input
+    type="checkbox"
+    checked={agreeRenew}
+    onChange={() =>
+      setAgreeRenew(!agreeRenew)
+    }
+  />
+  <label>
+    طلب تجديد
+  </label>
 
+
+</div>
+
+{agreeRenew && (
+  <select
+    value={period}
+    onChange={(e) =>
+      setPeriod(e.target.value)
+    }
+    className="renew-select"
+  >
+    <option value="3">3 شهور</option>
+    <option value="6">6 شهور</option>
+    <option value="12">سنة </option>
+  </select>
+)}
+<button
+type="button"
+  className="renew-btn "
+  onClick={handleRenew}
+  disabled={!agreeRenew || renewLoading}
+>
+  {renewLoading
+    ? "جارٍ التحويل..."
+    : "طلب تجديد"}
+</button>
               {/*\ <button className="renew-btn">طلب تجديد</button> */}
-  <button
+  {/* <button
   className="renew-btn"
   onClick={handleRenew}
   disabled={renewLoading}
 >
   {renewLoading ? "جارٍ الإرسال..." : "طلب تجديد"}
-</button>
+</button> */}
 
             </>
           )}
         </div>
       )}
-      {showRenewModal && (
+      {/* {showRenewModal && (
   <div className="renew-modal">
     <div className="renew-modal-box">
       <h3>طلب تجديد</h3>
@@ -213,7 +299,7 @@ useEffect(() => {
 
     </div>
   </div>
-)}
+)} */}
 
       {/* ===== Ratings Content ===== */}
     {activeTab === "rates" && (

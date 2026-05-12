@@ -10,6 +10,8 @@ import { BaseUrl } from "../../App";
 export default function SellerBankAccount() {
   const [beneficiaryType, setBeneficiaryType] = useState("individual");
   const [loaded, setLoaded] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
+const [successMsg, setSuccessMsg] = useState("");
 
  const [isSubmitted, setIsSubmitted] = useState(
    localStorage.getItem("bankSubmitted") === "true"
@@ -28,13 +30,31 @@ export default function SellerBankAccount() {
   const [accountHolder, setAccountHolder] = useState("");
   const [mobile, setMobile] = useState("");
   const [country, setCountry] = useState(null);
+// const [showNoChanges, setShowNoChanges] =
+//   useState(false);
 
+// const [originalAccountNumber] =
+//   useState(accountNumber);
+
+// const [showSuccessModal, setShowSuccessModal] =
+//   useState(false);
 // const [accountNumber, setAccountNumber] = useState("54127841254699");
-const [accountNumber, setAccountNumber] = useState(
-  Math.floor(
-    10000000000000 + Math.random() * 90000000000000
-  ).toString()
+const [accountNumber, setAccountNumber] =
+  useState(
+    Math.floor(
+      10000000000000 +
+      Math.random() * 90000000000000
+    ).toString()
 );
+
+const [originalAccountNumber, setOriginalAccountNumber] =
+  useState(accountNumber);
+
+const [showNoChanges, setShowNoChanges] =
+  useState(false);
+
+const [showSuccessModal, setShowSuccessModal] =
+  useState(false);
   const [isSwift, setIsSwift] = useState(false);
 
   const [errors, setErrors] = useState({});
@@ -65,238 +85,312 @@ const [accountNumber, setAccountNumber] = useState(
 
   // ================= VALIDATION =================
 
-  const validateBankName = (value) => {
-    if (!value.trim()) return "اسم البنك مطلوب";
+//   const validateBankName = (value) => {
+//     if (!value.trim()) return "اسم البنك مطلوب";
 
-    if (value.trim().length < 3) {
-      return "اسم البنك يجب أن يكون ٣ أحرف على الأقل";
-    }
+//     if (value.trim().length < 3) {
+//       return "اسم البنك يجب أن يكون ٣ أحرف على الأقل";
+//     }
 
-    if (/\d/.test(value)) {
-      return "اسم البنك لا يجب أن يحتوي على أرقام";
-    }
+//     if (/\d/.test(value)) {
+//       return "اسم البنك لا يجب أن يحتوي على أرقام";
+//     }
 
-    return "";
-  };
+//     return "";
+//   };
 
-  const validateIban = (value) => {
-    const ibanClean = value.replace(/\s+/g, "");
+//   const validateIban = (value) => {
+//     const ibanClean = value.replace(/\s+/g, "");
 
-    if (!ibanClean) return "رقم IBAN مطلوب";
+//     if (!ibanClean) return "رقم IBAN مطلوب";
 
-if (!/^[A-Z]{2}\d{18,30}$/.test(ibanClean)){      return "رقم IBAN غير صحيح";
-    }
+// if (!/^[A-Z]{2}\d{18,30}$/.test(ibanClean)){      return "رقم IBAN غير صحيح";
+//     }
 
-    return "";
-  };
+//     return "";
+//   };
 
-  const validateAccountHolder = (value) => {
-    if (!value.trim()) {
-      return "اسم صاحب الحساب مطلوب";
-    }
+//   const validateAccountHolder = (value) => {
+//     if (!value.trim()) {
+//       return "اسم صاحب الحساب مطلوب";
+//     }
 
-    if (value.trim().split(" ").length < 2) {
-      return "اكتب الاسم كامل (اسمين على الأقل)";
-    }
+//     if (value.trim().split(" ").length < 2) {
+//       return "اكتب الاسم كامل (اسمين على الأقل)";
+//     }
 
-    return "";
-  };
+//     return "";
+//   };
 
-  const validateMobile = (value) => {
-    const phoneDigits = value.replace(/\D/g, "");
+//   const validateMobile = (value) => {
+//     const phoneDigits = value.replace(/\D/g, "");
 
-    if (!phoneDigits) return "رقم الجوال مطلوب";
+//     if (!phoneDigits) return "رقم الجوال مطلوب";
 
-    if (phoneDigits.length < 8 || phoneDigits.length > 15) {
-      return "رقم الجوال غير صحيح";
-    }
+//     if (phoneDigits.length < 8 || phoneDigits.length > 15) {
+//       return "رقم الجوال غير صحيح";
+//     }
 
-    return "";
-  };
+//     return "";
+//   };
 
-  const validateAccountNumber = (value) => {
-    if (!value.trim()) return "رقم الحساب مطلوب";
+   const validateAccountNumber = (value) => {
+     if (!value.trim()) return "رقم الحساب مطلوب";
 
-    if (!/^\d+$/.test(value)) {
-      return "رقم الحساب يجب أن يحتوي على أرقام فقط";
+     if (!/^\d+$/.test(value)) {
+       return "رقم الحساب يجب أن يحتوي على أرقام فقط";
     }
 
     if (value.length < 8) {
-      return "رقم الحساب غير صحيح";
-    }
+       return "رقم الحساب غير صحيح";
+     }
 
-    return "";
+     return "";
   };
 
-  const validate = () => {
-    let newErrors = {};
+  //  const validate = () => {
+  // //   let newErrors = {};
 
-    if (!country) {
-      newErrors.country = "الدولة مطلوبة";
-    }
+  // //   if (!country) {
+  // //     newErrors.country = "الدولة مطلوبة";
+  // //   }
 
-    const bankNameError = validateBankName(bankName);
+  // //   const bankNameError = validateBankName(bankName);
 
-    if (bankNameError) {
-      newErrors.bankName = bankNameError;
-    }
+  // //   if (bankNameError) {
+  // //     newErrors.bankName = bankNameError;
+  // //   }
 
-    const ibanError = validateIban(iban);
+  // //   const ibanError = validateIban(iban);
 
-    if (ibanError) {
-      newErrors.iban = ibanError;
-    }
+  // //   if (ibanError) {
+  // //     newErrors.iban = ibanError;
+  // //   }
 
-    const accountHolderError = validateAccountHolder(accountHolder);
+  // //   const accountHolderError = validateAccountHolder(accountHolder);
 
-    if (accountHolderError) {
-      newErrors.accountHolder = accountHolderError;
-    }
+  // //   if (accountHolderError) {
+  // //     newErrors.accountHolder = accountHolderError;
+  // //   }
 
-    const mobileError = validateMobile(mobile);
+  // //   const mobileError = validateMobile(mobile);
 
-    if (mobileError) {
-      newErrors.mobile = mobileError;
-    }
+  // //   if (mobileError) {
+  // //     newErrors.mobile = mobileError;
+  // //   }
 
-    // const accountNumberError = validateAccountNumber(accountNumber);
+  // //   // const accountNumberError = validateAccountNumber(accountNumber);
 
-    // if (accountNumberError) {
-    //   newErrors.accountNumber = accountNumberError;
-    // }
+  // //   // if (accountNumberError) {
+  // //   //   newErrors.accountNumber = accountNumberError;
+  // //   // }
 
-    if (isSwift && !swiftCode.trim()) {
-      newErrors.swiftCode =
-        "رمز SWIFT مطلوب عند تفعيل التحويل الدولي";
-    }
+  // //   if (isSwift && !swiftCode.trim()) {
+  // //     newErrors.swiftCode =
+  // //       "رمز SWIFT مطلوب عند تفعيل التحويل الدولي";
+  // //   }
 
-    if (!bankImage) {
-      newErrors.bankImage =
-        "صورة إثبات الحساب مطلوبة";
-    }
+  // //   if (!bankImage) {
+  // //     newErrors.bankImage =
+  // //       "صورة إثبات الحساب مطلوبة";
+  // //   }
 
-    setErrors(newErrors);
+  // //   setErrors(newErrors);
 
-    return Object.keys(newErrors).length === 0;
-  };
+  // //   return Object.keys(newErrors).length === 0;
+  // };
+const validate = () => {
+  let newErrors = {};
 
+  const accountNumberError =
+    validateAccountNumber(accountNumber);
+
+  if (accountNumberError) {
+    newErrors.accountNumber =
+      accountNumberError;
+  }
+  setErrors(newErrors);
+
+  return Object.keys(newErrors).length === 0;
+};
   // ================= SUBMIT =================
-
   const handleSubmit = async (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    if (!validate()) return;
+  if (!validate()) return;
 
-    try {
-      const formData = new FormData();
+  try {
 
-      formData.append("country", country?.label || "");
+    const formData = new FormData();
 
-      formData.append(
-        "beneficiary_type",
-        beneficiaryType
-      );
+    formData.append(
+      "account_number",
+      accountNumber
+    );
+    if (
+  accountNumber === originalAccountNumber
+) {
 
-      formData.append("bank_name", bankName);
+  setShowNoChanges(true);
 
-       formData.append(
-         "account_number",
-         accountNumber
-       );
-
-      formData.append(
-        "account_holder",
-        accountHolder
-      );
-
-      formData.append("mobile", mobile);
-
-      formData.append(
-        "swift",
-        isSwift ? "1" : "0"
-      );
-
-      formData.append(
-        "swift_code",
-        swiftCode
-      );
-
-      formData.append("iban", iban);
-
-      if (bankImage) {
-        formData.append(
-          "bank_image",
-          bankImage
-        );
-      }
-console.log({
-  accountNumber,
-  iban,
-  swiftCode,
-  mobile,
-});
-      const response = await axios.post(
-        `${BaseUrl}${SellerServicesUrl.SellerBank}`,
-        formData,
-        {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem(
-              "token"
-            )}`,
-            Accept: "application/json",
-            "Content-Type":
-              "multipart/form-data",
-          },
-        }
-      );
-
-      console.log("FULL RESPONSE:", response);
-
-      console.log(
-        "STATUS:",
-        response.status
-      );
-
-      console.log(
-        "DATA:",
-        response.data
-      );
-
-      console.log(
-        "MESSAGE:",
-        response.data?.message
-      );
-
-if (response.data.status === 200) {
-  setIsSubmitted(true)
-
-  localStorage.setItem(
-    "bankSubmitted",
-    "true"
-  )
+  return;
 }
-    } catch (error) {
-      console.log(
-        "ERROR FULL:",
-        error
-      );
+console.log(localStorage.getItem("token"));
+  const response = await axios.post(
+  `${BaseUrl}${SellerServicesUrl.SellerBank}`,
+  formData,
+  {
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token")}`,
+      Accept: "application/json",
+    },
+  }
+);
+    console.log(response.data);
 
-      console.log(
-        "ERROR STATUS:",
-        error.response?.status
-      );
+    // if (response.data.status === 200) {
 
-      console.log(
-        "ERROR DATA:",
-        error.response?.data
-      );
 
-      console.log(
-        "ERROR MESSAGE:",
-        error.response?.data?.message
-      );
-    }
-  };
+    //   setShowSuccessModal(true);
+
+    //   setIsEditing(false);
+
+    // }
+    if (response.data.status === 200) {
+
+  setOriginalAccountNumber(accountNumber);
+
+  setShowSuccessModal(true);
+
+  setIsEditing(false);
+
+  setShowNoChanges(false);
+}
+
+  } catch (error) {
+
+    console.log(error);
+
+  }
+};
+
+//   const handleSubmit = async (e) => {
+//     e.preventDefault();
+
+//     if (!validate()) return;
+
+//     try {
+//       const formData = new FormData();
+
+//       formData.append("country", country?.label || "");
+
+//       formData.append(
+//         "beneficiary_type",
+//         beneficiaryType
+//       );
+
+//       formData.append("bank_name", bankName);
+
+//        formData.append(
+//          "account_number",
+//          accountNumber
+//        );
+
+//       formData.append(
+//         "account_holder",
+//         accountHolder
+//       );
+
+//       formData.append("mobile", mobile);
+
+//       formData.append(
+//         "swift",
+//         isSwift ? "1" : "0"
+//       );
+
+//       formData.append(
+//         "swift_code",
+//         swiftCode
+//       );
+
+//       formData.append("iban", iban);
+
+//       if (bankImage) {
+//         formData.append(
+//           "bank_image",
+//           bankImage
+//         );
+//       }
+// console.log({
+//   accountNumber,
+//   iban,
+//   swiftCode,
+//   mobile,
+// });
+//       const response = await axios.post(
+//         `${BaseUrl}${SellerServicesUrl.SellerBank}`,
+//         formData,
+//         {
+//           headers: {
+//             Authorization: `Bearer ${localStorage.getItem(
+//               "token"
+//             )}`,
+//             Accept: "application/json",
+//             "Content-Type":
+//               "multipart/form-data",
+//           },
+//         }
+//       );
+
+//       console.log("FULL RESPONSE:", response);
+
+//       console.log(
+//         "STATUS:",
+//         response.status
+//       );
+
+//       console.log(
+//         "DATA:",
+//         response.data
+//       );
+
+//       console.log(
+//         "MESSAGE:",
+//         response.data?.message
+//       );
+
+// if (response.data.status === 200) {
+//   setSuccessMsg("تم تحديث الحساب البنكي بنجاح");
+// setIsEditing(false);
+//   setIsSubmitted(true)
+
+//   localStorage.setItem(
+//     "bankSubmitted",
+//     "true"
+//   )
+// }
+//     } catch (error) {
+//       console.log(
+//         "ERROR FULL:",
+//         error
+//       );
+
+//       console.log(
+//         "ERROR STATUS:",
+//         error.response?.status
+//       );
+
+//       console.log(
+//         "ERROR DATA:",
+//         error.response?.data
+//       );
+
+//       console.log(
+//         "ERROR MESSAGE:",
+//         error.response?.data?.message
+//       );
+//     }
+//   };
 
   return (
     <div className="profile-wrapper banckaccount container">
@@ -310,7 +404,7 @@ if (response.data.status === 200) {
 
           {/* الدولة */}
 
-          <div className="bank-input">
+          {/* <div className="bank-input">
             <label className="pb-2">
               الدولة
             </label>
@@ -335,11 +429,11 @@ if (response.data.status === 200) {
                 {errors.country}
               </small>
             )}
-          </div>
+          </div> */}
 
           {/* نوع المستفيد */}
 
-          <div className="bank-input">
+          {/* <div className="bank-input">
             <label className="pb-2">
               نوع المستفيد
             </label>
@@ -357,11 +451,11 @@ if (response.data.status === 200) {
               }
               isSearchable={false}
             />
-          </div>
+          </div> */}
 
           {/* اسم البنك */}
 
-          <div className="bank-input">
+          {/* <div className="bank-input">
             <label className="pb-2">
               اسم البنك
             </label>
@@ -391,11 +485,11 @@ if (response.data.status === 200) {
                 {errors.bankName}
               </small>
             )}
-          </div>
+          </div> */}
 
           {/* رقم الحساب */}
 
-          <div className="bank-input">
+          {/* <div className="bank-input"> */}
             {/* <label className="pb-2">
               رقم الحساب
             </label> */}
@@ -425,11 +519,11 @@ if (response.data.status === 200) {
                 {errors.accountNumber}
               </small>
             )} */}
-          </div>
+          {/* </div> */}
 
           {/* اسم صاحب الحساب */}
 
-          <div className="bank-input">
+          {/* <div className="bank-input">
             <label className="pb-2">
               اسم صاحب الحساب
             </label>
@@ -459,11 +553,11 @@ if (response.data.status === 200) {
                 {errors.accountHolder}
               </small>
             )}
-          </div>
+          </div> */}
 
           {/* SWIFT */}
 
-          <div className="bank-input">
+          {/* <div className="bank-input">
 
             <div className="swift-row">
 
@@ -505,11 +599,11 @@ if (response.data.status === 200) {
                 {errors.swiftCode}
               </small>
             )}
-          </div>
+          </div> */}
 
           {/* SWIFT INPUT */}
 
-          {isSwift && (
+          {/* {isSwift && (
             <div className="bank-input">
 
               <label className="pb-2">
@@ -536,11 +630,11 @@ if (response.data.status === 200) {
                 }}
               />
             </div>
-          )}
+          )} */}
 
           {/* IBAN */}
 
-          <div className="bank-input">
+          {/* <div className="bank-input">
 
             <label className="pb-2">
               رقم (IBAN)
@@ -569,11 +663,11 @@ if (response.data.status === 200) {
                 {errors.iban}
               </small>
             )}
-          </div>
+          </div> */}
 
           {/* رقم الجوال */}
 
-          <div className="bank-input">
+          {/* <div className="bank-input">
 
             <label className="pb-2">
               رقم الجوال المرتبط بالحساب
@@ -604,11 +698,11 @@ if (response.data.status === 200) {
                 {errors.mobile}
               </small>
             )}
-          </div>
+          </div> */}
 
           {/* رفع صورة */}
 
-          <div className="bank-input">
+          {/* <div className="bank-input">
 
             <label className="pb-2">
               إثبات ملكية الحساب البنكي
@@ -651,13 +745,102 @@ if (response.data.status === 200) {
                 {errors.bankImage}
               </small>
             )}
-          </div>
+          </div> */}
 
           {/* SUBMIT */}
-<input
+{/* <input
   type="hidden"
   value={accountNumber}
-/>
+/> */}
+<div className="bank-input">
+
+  <label className="pb-2">
+    رقم الحساب / الفيزا
+  </label>
+
+  {!isEditing ? (
+
+    <>
+      <div className="bank-account-preview">
+        **** **** **** {accountNumber.slice(-2)}
+      </div>
+
+      <button
+        type="button"
+        className="edit-btn"
+        onClick={() => {
+          setIsEditing(true);
+          setSuccessMsg("");
+        }}
+      >
+        تعديل
+      </button>
+
+    </>
+
+  ) : (
+
+    <>
+      <input
+        type="text"
+        value={accountNumber}
+        onChange={(e) =>{
+          setAccountNumber(e.target.value)
+          setShowNoChanges(false);
+        }
+          
+        }
+      />
+{errors.accountNumber && (
+  <small className="error-text">
+    {errors.accountNumber}
+  </small>
+)}
+          {showNoChanges && (
+  <p className="error-text  d-block"> 
+    لم يتم اكتشاف أي تغييرات لحفظها
+  </p>
+)}
+      <div className="d-flex gap-3 m-auto w-50  ">
+
+        <button
+          type="submit"
+          className="save-btn"
+        >
+          حفظ
+        </button>
+
+        <button
+          type="button "
+          className="cancel-btn"
+          onClick={() => {
+            setIsEditing(false);
+          }}
+        >
+          إلغاء
+        </button>
+        <br/>
+
+        {/* {showNoChanges && (
+  <p className="error-text">
+    لم يتم اكتشاف أي تغييرات لحفظها
+  </p>
+)} */}
+
+      </div>
+    
+
+    </>
+
+  )}
+
+  {successMsg && (
+    <p className="success-msg">
+      {successMsg}
+    </p>
+  )}
+
+</div>
 
           {/* <button
             className={`submit-btn ${
@@ -694,7 +877,7 @@ if (response.data.status === 200) {
     ? "قيد المراجعة"
     : "إرسال للمراجعة"}
 </button> */}
-<button
+{/* <button
   className={
     isSubmitted
       ? "submit-btn submitted-btn"
@@ -705,18 +888,41 @@ if (response.data.status === 200) {
   {isSubmitted
     ? "قيد المراجعة"
     : "إرسال للمراجعة"}
-</button>
+</button> */}
 
 
-          <p className="note-text">
+          {/* <p className="note-text">
             ملاحظة: سيتم تفعيل
             السحب/المدفوعات بعد ربط
             بوابة الدفع. حالياً يتم
             جمع البيانات للمراجعة فقط.
-          </p>
+          </p> */}
 
         </form>
       </div>
+      {showSuccessModal && (
+
+  <div className="success-modal-overlay">
+
+    <div className="success-modal p-5">
+
+      <h4 className="pb-3">
+        تم تحديث الحساب البنكي بنجاح
+      </h4>
+
+      <button
+        onClick={() =>
+          setShowSuccessModal(false)
+        }
+      >
+        حسناً
+      </button>
+
+    </div>
+
+  </div>
+
+)}
     </div>
   );
 }
