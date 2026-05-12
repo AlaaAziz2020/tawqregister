@@ -48,6 +48,7 @@ export default function SellerRelatedProducts({ products = [] }) {
       {/* ===== Cards ===== */}
       <div className="related-cards">
         {products.map((item) => {
+            console.log("PRODUCT:", item);
           const finalPrice =
             item.priceAfterDiscount && item.priceAfterDiscount > 0
               ? item.priceAfterDiscount
@@ -61,12 +62,18 @@ export default function SellerRelatedProducts({ products = [] }) {
             >
               <ProductImage
                 // src={item.images?.[0]}
-                                src={
-                  Array.isArray(item.image)
-                    ? item.image[0]?.url || placeholder
-                    : item.image || placeholder
-                }
-                alt={item.name}
+                //                 src={
+                //   Array.isArray(item.image)
+                //     ? item.image[0]?.url 
+                //     : item.image 
+                // }
+                // src={item.image?.url || placeholder}
+                // alt={item.name}
+                src={
+  Array.isArray(item.image)
+    ? item.image[0]?.url || placeholder
+    : item.image?.url || placeholder
+}
               />
 
               <h4 className="related-name">{item.name}</h4>

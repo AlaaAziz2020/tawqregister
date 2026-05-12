@@ -29,7 +29,7 @@ useEffect(() => {
     .finally(() => {
       setLoading(false);
     });
-
+console.log(products)
 }, [token]);
   return (
     <div className="orders-page mb-5 ">

@@ -250,10 +250,22 @@ if (!ad) {
         {/* ===== IMAGE ===== */}
         <div className="dproduct-image-box col-md-6">
           {images.length > 0 ? (
-        <img
+//         <img
+//   src={
+//     images.length > 0
+//       ? images[currentIndex]
+//       : placeholder
+//   }
+//   alt={ad.name}
+//   className="main-image2"
+//   onError={(e) => {
+//     e.target.src = placeholder;
+//   }}
+// />
+<img
   src={
     images.length > 0
-      ? images[currentIndex]
+      ? images[currentIndex]?.url
       : placeholder
   }
   alt={ad.name}
