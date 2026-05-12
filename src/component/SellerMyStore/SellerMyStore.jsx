@@ -49,6 +49,7 @@ useEffect(() => {
 
               <div className="skeleton-right">
                 <div className="skeleton-badge"></div>
+                
                 <div className="skeleton-line small"></div>
               </div>
             </div>
@@ -71,16 +72,29 @@ useEffect(() => {
             >
               <img
                 loading="lazy"
+                // src={
+                //   Array.isArray(item.image)
+                //     ? item.image[0]
+                //     : item.image || placeholder
+                // }
                 src={
-                  Array.isArray(item.image)
-                    ? item.image[0]
-                    : item.image || placeholder
-                }
+  Array.isArray(item.image)
+    ? item.image[0]?.url || placeholder
+    : item.image || placeholder
+}
                 alt={item.name}
                 onError={(e) => {
                   e.target.src = placeholder;
                 }}
               />
+              {/* <Link
+  key={item.id}
+  to={`/seller/selleradvertisementdetails/${item.id}`}
+  className="related-card"
+></Link> */}
+<div className="discount-badge">
+  {item.discount || 10}%
+</div>
 
               <h4 className="fw-bold mystore-heading" >{item.name?.slice(0,31)}...</h4>
 
@@ -88,13 +102,16 @@ useEffect(() => {
                 {item.description}
               </p>
 
-
+{/* 
               <p className="price">
                 {item.priceAfterDiscount
                   ? `${item.price} ر.س`
                   : 
                   `${item.price} ر.س`}
-              </p>
+              </p> */}
+              <p className="price">
+  {item.priceAfterDiscount || item.price} ر.س
+</p>
             </Link>
           ))}
       </div>

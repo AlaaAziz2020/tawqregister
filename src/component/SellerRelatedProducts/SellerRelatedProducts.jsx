@@ -60,7 +60,12 @@ export default function SellerRelatedProducts({ products = [] }) {
               key={item.id}
             >
               <ProductImage
-                src={item.images?.[0]}
+                // src={item.images?.[0]}
+                                src={
+                  Array.isArray(item.image)
+                    ? item.image[0]?.url || placeholder
+                    : item.image || placeholder
+                }
                 alt={item.name}
               />
 

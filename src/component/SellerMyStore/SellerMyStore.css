@@ -40,3 +40,21 @@
 .mystore-heading{
   font-size: 15px !important;
 }
+.related-card{
+  position: relative;
+  overflow: hidden;
+}
+
+.discount-badge{
+  position: absolute;
+  bottom: 75px;
+  left: 12px;
+  background: #df743f;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 0px 10px;
+  border-radius: 12px;
+
+  z-index: 5;
+}
