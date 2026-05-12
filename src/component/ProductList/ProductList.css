@@ -1,10 +1,10 @@
 .favorites-loader{
   min-height: 70vh;
   display:flex;
-  justify-content:flex-start;   /* بدل center */
+  justify-content:flex-start;   
   align-items:center;
   flex-direction:column;
-  padding-top:120px;            /* المسافة من فوق */
+  padding-top:120px;           
 }
 
 .loader-circle {
