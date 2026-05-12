@@ -193,25 +193,59 @@ export default function SellerFinancialDashboard() {
 
         <h2 className="fin-page-title">الحسابات المالية</h2>
 
-        <div className="fin-summary-card">
+        {/* <div className="fin-summary-card"> */}
+                      {/* <Link
+  to="/seller/sellerfinancialreports"
+  className="fin-summary-label text-white fw-bold d-flex align-items-center gap-3 text-decoration-none"
+></Link> */}
 
-          <div className="fin-summary-text">
-            <span className="fin-summary-label text-white fw-bold d-flex align-items-center gap-3">
+          {/* <div className="fin-summary-text"> */}
+            {/* <span className="fin-summary-label text-white fw-bold d-flex align-items-center gap-3">
                           <span className='fin-summary-icon ' >$</span>
 تفاصيل الأرباح
-            </span>
+            </span> */}
+            {/* <Link
+  to="/seller/sellerfinancialreports"
+  className="fin-summary-label text-white fw-bold d-flex align-items-center gap-3 text-decoration-none"
+>
+  <span className='fin-summary-icon'>$</span>
+  تفاصيل الأرباح
+</Link> */}
 
             {/* <span className="fin-summary-amount text-white fw-bold">
               {loading ? "Loading..." : `${Number(totalAmount).toFixed(2)} ر.س`}
             </span> */}
-          </div>
+          {/* </div> */}
+          <div className="fin-summary-card">
+
+  <Link
+    to="/seller/sellerfinancialreports"
+    className="fin-summary-label text-white fw-bold d-flex align-items-center justify-content-between gap-3 text-decoration-none w-100"
+  >
+
+    <div className="fin-summary-text ">
+      <span className="fin-summary-label text-white fw-bold d-flex align-items-center gap-3">
+      <span className="fin-summary-icon">$</span>
+      تفاصيل الأرباح
+</span>
+    </div>
+
+    <span className="fin-summary-amount text-white fw-bold">
+      {loading
+        ? "Loading..."
+        : `${Number(totalAmount).toFixed(2)} ر.س`}
+    </span>
+
+  </Link>
+
+</div>
 
           {/* <div className="fin-summary-icon">
             <span>$</span>
           </div> */}
-              <span className="fin-summary-amount text-white fw-bold">
+              {/* <span className="fin-summary-amount text-white fw-bold">
               {loading ? "Loading..." : `${Number(totalAmount).toFixed(2)} ر.س`}
-            </span>
+            </span> */}
         </div>
 
         <div className="fin-chart-card mb-5">
@@ -219,7 +253,6 @@ export default function SellerFinancialDashboard() {
         </div>
 
       </div>
-    </div>
   );
 
 }  

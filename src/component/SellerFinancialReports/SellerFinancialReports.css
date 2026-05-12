@@ -80,7 +80,7 @@
 .finance-table tbody tr, .finance-table thead tr {
     display: grid !important
 ;
-    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
     align-items: center;
     width: 100%;
 }

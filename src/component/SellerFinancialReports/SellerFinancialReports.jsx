@@ -49,7 +49,7 @@ export default function SellerFinancialReports() {
 
         <table className="finance-table">
 
-          <thead>
+          {/* <thead>
             <tr className="tableheading">
               <th>رقم الطلب</th>
               <th>المبلغ</th>
@@ -57,9 +57,19 @@ export default function SellerFinancialReports() {
               <th>حالة الدفع</th>
               <th>التاريخ</th>
             </tr>
-          </thead>
+          </thead> */}
+          <thead>
+  <tr className="tableheading">
+    <th>رقم الطلب</th>
+    <th>المبلغ</th>
+    <th>الكود</th>
+    <th>الكمية</th>
+    <th>الحالة</th>
+    <th>التاريخ</th>
+  </tr>
+</thead>
 
-          <tbody>
+          {/* <tbody>
 
             {loading ? (
               <tr>
@@ -89,7 +99,44 @@ export default function SellerFinancialReports() {
               </tr>
             )}
 
-          </tbody>
+          </tbody> */}
+          <tbody>
+
+  {loading ? (
+    <tr>
+      <td colSpan="6">Loading...</td>
+    </tr>
+  ) : reports.length > 0 ? (
+    reports.map((item, index) => (
+      <tr key={index}>
+
+        <td>{item.order_id}</td>
+
+        <td className="amount">
+          {item.final_total}
+        </td>
+
+        <td>{item.order_number}</td>
+
+        <td>{item.count_items}</td>
+
+        <td className="status">
+          {item.is_paid === 1 ? "مدفوعة" : "غير مدفوعة"}
+        </td>
+
+        <td>
+          {item.created_at?.split(" ")[0]}
+        </td>
+
+      </tr>
+    ))
+  ) : (
+    <tr>
+      <td colSpan="6">لا توجد بيانات</td>
+    </tr>
+  )}
+
+</tbody>
         </table>
       </div>
 
