@@ -1,197 +1,228 @@
-/* ==================== الصفحة ==================== */
-.reports-page {
-  margin-top: 130px;
-  margin-bottom: 50px;
+/* ================= PAGE ================= */
+
+.reports-page{
   direction: rtl;
+  min-height: 100vh;
+
+  background: #F7F8FC;
+
+  padding-top: 40px;
+  padding-bottom: 50px;
 }
 
-/* ==================== العنوان ==================== */
-.page-titles {
-  font-size: 30px;
-  font-weight: bold;
-  margin-bottom: 40px;
-  color: #000;
-}
+/* ================= TITLE ================= */
 
-.page-titles .accounts {
-  color: #000;
-  font-weight: 400;
-}
-
-.page-titles .main-gray {
-  color: #9E9E9E;
-  font-size: 24px;
-  font-weight: 400;
-}
-
-/* ==================== الجدول ==================== */
-.finance-table {
-  width: 100%;
-  border-collapse: separate !important;
-  border-spacing: 0 0 !important;
-  margin-bottom: 40px;
-}
-.tableheading {
-  border-bottom: 1px solid #9E9E9E;
-}
-
-/* رأس الجدول */
-.finance-table th {
-  background: #fff;
-  font-size: 20px;
-  font-weight: 500;
-  padding: 18px;
-  color: #9E9E9E;
+.page-titles{
   text-align: center;
-  border-bottom: 1px solid #E0E0E0;
+
+  font-size: 34px;
+  font-weight: 800;
+
+  color: #111;
+
+  margin-bottom: 35px;
 }
 
-/* خلايا الجدول */
-.finance-table td {
-  padding: 20px 18px;
-  font-size: 20px;
-  text-align: center;
-  font-weight: 400;
-  color: #000;
-  border: none;
-  height: 68px;
-}
+/* ================= TABLE WRAPPER ================= */
 
-/* ==================== ألوان الصفوف ==================== */
-.finance-table tbody tr:nth-child(odd) td {
-  background: #F8F8F8;
-}
-
-.finance-table tbody tr:nth-child(even) td {
-  background: #FFFFFF;
-}
-
-/* ==================== زوايا الصف ==================== */
-.finance-table tbody tr td:first-child {
-  border-top-right-radius: 8px;
-  border-bottom-right-radius: 8px;
-}
-
-.finance-table tbody tr td:last-child {
-  border-top-left-radius: 8px;
-  border-bottom-left-radius: 8px;
-}
-
-/* ==================== توزيع الأعمدة ==================== */
-.finance-table tbody tr,
-.finance-table thead tr {
-  display: grid !important;
-  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
-  align-items: center;
-  width: 100%;
-}
-
-/* توسيط المحتوى */
-.finance-table td,
-.finance-table th {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* الحالة */
-.finance-table .status {
-  color: #000;
-  font-weight: 400;
-}
-
-/* ==================== سكروول أفقي ==================== */
-
-.table-wrapper {
+.table-wrapper{
   width: 100%;
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+
+  background: #fff;
+
+  border-radius: 24px;
+
+  box-shadow:
+    0 4px 14px rgba(0,0,0,0.05);
+
+  padding: 12px;
 }
 
-.table-wrapper::-webkit-scrollbar {
+/* ================= TABLE ================= */
+
+.finance-table{
+  width: 100%;
+  min-width: 760px;
+
+  border-collapse: separate;
+  border-spacing: 0 14px;
+}
+
+/* ================= HEADER ================= */
+
+.finance-table thead th{
+  background: #EEF1F7;
+
+  color: #1A1A1A;
+
+  font-size: 18px;
+  font-weight: 700;
+
+  padding: 18px 14px;
+
+  text-align: center;
+
+  border: none;
+}
+
+/* rounded header */
+
+.finance-table thead th:first-child{
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
+}
+
+.finance-table thead th:last-child{
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+}
+.finance-table tbody tr, .finance-table thead tr {
+    display: grid !important
+;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    align-items: center;
+    width: 100%;
+}
+/* ================= ROWS ================= */
+
+.finance-table tbody tr{
+  box-shadow:
+    0 2px 10px rgba(0,0,0,0.04);
+}
+
+/* ================= CELLS ================= */
+
+.finance-table tbody td{
+  background: #fff;
+
+  padding: 22px 16px;
+
+  text-align: center;
+
+  font-size: 17px;
+  font-weight: 500;
+
+  color: #333;
+
+  border-top: 1px solid #F1F1F1;
+  border-bottom: 1px solid #F1F1F1;
+}
+
+/* rounded row */
+
+.finance-table tbody td:first-child{
+  border-top-right-radius: 18px;
+  border-bottom-right-radius: 18px;
+
+  border-right: 1px solid #F1F1F1;
+}
+
+.finance-table tbody td:last-child{
+  border-top-left-radius: 18px;
+  border-bottom-left-radius: 18px;
+
+  border-left: 1px solid #F1F1F1;
+}
+
+/* hover */
+
+.finance-table tbody tr:hover td{
+  background: #FAFBFF;
+
+  transition: .2s;
+}
+
+/* amount */
+
+.finance-table .amount{
+  color: #244A92;
+
+  font-weight: 700;
+
+  font-size: 18px;
+}
+
+/* status */
+
+.finance-table .status{
+  color: #16A34A;
+
+  font-weight: 700;
+}
+
+/* ================= BUTTON ================= */
+
+.print-btn{
+  width: 100%;
+
+  height: 58px;
+
+  border: none;
+  border-radius: 16px;
+
+  background: linear-gradient(
+    90deg,
+    #183B78,
+    #2954A3
+  );
+
+  color: #fff;
+
+  font-size: 21px;
+  font-weight: 700;
+
+  margin-top: 28px;
+
+  box-shadow:
+    0 6px 18px rgba(24,59,120,.25);
+
+  transition: .25s;
+}
+
+.print-btn:hover{
+  transform: translateY(-2px);
+}
+
+/* ================= SCROLL ================= */
+
+.table-wrapper::-webkit-scrollbar{
   height: 6px;
 }
 
-.table-wrapper::-webkit-scrollbar-thumb {
-  background: #ccc;
+.table-wrapper::-webkit-scrollbar-thumb{
+  background: #D2D6E0;
   border-radius: 10px;
 }
 
-.table-wrapper::-webkit-scrollbar-track {
-  background: #f0f0f0;
-}
+/* ================= MOBILE ================= */
 
-/* منع تكسير الأعمدة داخل السكرول */
-.finance-table {
-  min-width: 900px !important;
-}
+@media(max-width:768px){
 
-/* ==================== Responsive ==================== */
-
-/* 768px */
-@media (max-width: 768px) {
-  .finance-table th,
-  .finance-table td {
-    font-size: 17px;
-    padding: 14px;
-  }
-}
-
-/* 576px – موبايل */
-@media (max-width: 576px) {
-
-  /* رجّعي الجدول من GRID إلى TABLE */
-  .finance-table tbody tr,
-  .finance-table thead tr {
-    display: table-row !important;
+  .reports-page{
+    padding-right: 10px;
+    padding-left: 10px;
   }
 
-  .finance-table td,
-  .finance-table th {
-    display: table-cell !important;
+  .page-titles{
+    font-size: 26px;
   }
 
-  /* خلي الجدول أقل عرض عشان يظهر كويس */
-  .finance-table {
-    min-width: 700px !important;
+  .finance-table{
+    min-width: 720px;
   }
 
-  .page-titles {
-    font-size: 20px;
-    line-height: 1.6;
+  .finance-table thead th{
+    font-size: 15px;
+    padding: 15px 10px;
   }
 
-  .print-btn {
-    font-size: 16px;
-    padding: 10px;
-  }
-}
-
-/* 400px */
-@media (max-width: 400px) {
-  .finance-table {
-    min-width: 600px !important;
+  .finance-table tbody td{
+    font-size: 15px;
+    padding: 18px 10px;
   }
 
-  .finance-table td,
-  .finance-table th {
-    font-size: 13px;
-    padding: 8px;
+  .print-btn{
+    font-size: 18px;
   }
-
-  .print-btn {
-    font-size: 14px;
-  }
-}
-
-/* زر الطباعة */
-.print-btn {
-  width: 100%;
-  background: #1d3a77;
-  padding: 12px 30px;
-  font-size: 20px;
-  border-radius: 10px;
-  margin-top: 10px;
-  font-weight: bold;
-  color: #fff;
 }

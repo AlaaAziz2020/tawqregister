@@ -92,7 +92,7 @@ useEffect(() => {
   to={`/seller/selleradvertisementdetails/${item.id}`}
   className="related-card"
 ></Link> */}
-<div className="discount-badge">
+<div className="discount-badgestore">
   {item.discount || 10}%
 </div>
 

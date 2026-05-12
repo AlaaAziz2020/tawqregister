@@ -14,7 +14,7 @@ export default function SellerFinancialReports() {
       const token = localStorage.getItem("token");
 
       const res = await axios.get(
-        `${BaseUrl}/saller/financial-accounts-list-details`,
+        `${BaseUrl}saller/financial-accounts-list-details`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -40,9 +40,9 @@ export default function SellerFinancialReports() {
     <Container className="reports-page">
 
       {/* ===== Breadcrumb ===== */}
-      <h2 className="page-titles pt-5">
+      {/* <h2 className="page-titles pt-5">
         التقارير / <span className="accounts">الحسابات المالية</span> / <span className="main-gray">الرئيسية</span>
-      </h2>
+      </h2> */}
 
       {/* ===== Table ===== */}
       <div className="table-wrapper">
@@ -93,9 +93,9 @@ export default function SellerFinancialReports() {
         </table>
       </div>
 
-      <button className="print-btn text-white">
+      {/* <button className="print-btn text-white">
         طباعة
-      </button>
+      </button> */}
 
     </Container>
   );

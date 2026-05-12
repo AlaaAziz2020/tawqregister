@@ -45,10 +45,10 @@
   overflow: hidden;
 }
 
-.discount-badge{
+.discount-badgestore{
   position: absolute;
   bottom: 75px;
-  left: 12px;
+  left: 14px;
   background: #df743f;
   color: #fff;
   font-size: 14px;
