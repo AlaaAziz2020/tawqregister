@@ -35,7 +35,7 @@ export default function Notification() {
         }
       );
 
-      console.log("✅ NOTIFICATIONS RESPONSE:", res.data);
+      console.log(" NOTIFICATIONS RESPONSE:", res.data);
 
       setNotifications(res.data.data || []);
     } catch (err) {
@@ -49,7 +49,7 @@ export default function Notification() {
     const token = localStorage.getItem("token");
 
     if (!token) {
-      console.log("❌ an autheticated");
+console.log("❌ User not authenticated");
       return;
     }
 
@@ -82,7 +82,7 @@ export default function Notification() {
         }
       );
 
-      console.log("✅ READ ALL RESPONSE:", res.data);
+      console.log("READ ALL RESPONSE:", res.data);
 
       await getNotifications();
       setCount(0);
