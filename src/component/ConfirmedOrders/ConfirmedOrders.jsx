@@ -36,12 +36,19 @@ export default function ConfirmedOrders({ defaultStatus = "pending" }) {
     try {
       setLoading(true);
       setOrders([]); 
+const token = localStorage.getItem("token");
 
+if (!token) {
+  setOrders([]);
+  setLoading(false);
+  return;
+}
       const res = await axios.get(
         `${BaseUrl}${BuyerServicesUrl.MyOrders}?status=${status}`,
         {
           headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
+            // Authorization: `Bearer ${localStorage.getItem("token")}`,
+           Authorization: `Bearer ${token}`,
           },
         }
       );

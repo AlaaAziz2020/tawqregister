@@ -260,7 +260,7 @@ return (
     />
 
     <div className="hero-container">
-      <div className="hero-left">
+      {/* <div className="hero-left">
         {banners.map((img, index) => (
           <img
             key={index}
@@ -269,7 +269,28 @@ return (
             className={`slide-image ${index === current ? "fade-in" : ""}`}
           />
         ))}
-      </div>
+      </div> */}
+      {/* <div
+  className="hero-left"
+  style={{
+    backgroundImage: `url(${bannerImageFromApi})`
+  }}
+></div> */}
+{/* <div
+  className="hero-left"
+style={{
+  "--bg": `url(${banners[current]})`,
+  backgroundImage: `url(${banners[current]})`,
+}}
+></div> */}
+<div className="hero-left">
+  <img
+    src={banners[current]}
+    alt=""
+    className="hero-banner-img"
+  />
+</div>
+
 {/* 
       <div className="hero-right">
         <span className="hero-tag">

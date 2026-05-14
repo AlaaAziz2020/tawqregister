@@ -107,10 +107,25 @@ const sidebarLinks = [
     الدعم
   </NavLink>
 
-  <NavLink to="/confirmedorders" className="tn-nav-link">
+  {/* <NavLink to="/confirmedorders" className="tn-nav-link">
     <FaClipboardList className="nav-icon ms-2" />
     طلباتي
-  </NavLink>
+  </NavLink> */}
+  <button
+  className="tn-nav-link border-0 bg-transparent"
+  onClick={() => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      navigate("/login");
+    } else {
+      navigate("/confirmedorders");
+    }
+  }}
+>
+  <FaClipboardList className="nav-icon ms-2" />
+  طلباتي
+</button>
 
   <NavLink to="/favorites" className="tn-nav-link">
     <FaHeart className="nav-icon ms-2" />
@@ -142,10 +157,27 @@ const sidebarLinks = [
                 //   navigate(item.path);
                 //   setMenuOpen(false);
                 // }}
-                onClick={() => {
+//                 onClick={() => {
+//   const token = localStorage.getItem("token");
+
+//   if (item.path === "/marketing" || 
+//     item.path === "/confirmedorders"
+//      && !token) {
+//     navigate("/login");
+//   } else {
+//     navigate(item.path);
+//   }
+
+//   setMenuOpen(false);
+// }}
+onClick={() => {
   const token = localStorage.getItem("token");
 
-  if (item.path === "/marketing" && !token) {
+  if (
+    (item.path === "/marketing" ||
+     item.path === "/confirmedorders") &&
+    !token
+  ) {
     navigate("/login");
   } else {
     navigate(item.path);
