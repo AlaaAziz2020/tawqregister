@@ -49,7 +49,7 @@ export default function Notification() {
     const token = localStorage.getItem("token");
 
     if (!token) {
-      console.log("❌ مفيش token");
+      console.log("❌ an autheticated");
       return;
     }
 
