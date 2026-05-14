@@ -270,7 +270,7 @@ return (
           />
         ))}
       </div>
-
+{/* 
       <div className="hero-right">
         <span className="hero-tag">
           <img className="lock" src={lock} alt="secure" />
@@ -336,7 +336,7 @@ return (
             </p>
           </div>
         </div>
-      </div>
+      </div> */}
     </div>
 
     <Categories />

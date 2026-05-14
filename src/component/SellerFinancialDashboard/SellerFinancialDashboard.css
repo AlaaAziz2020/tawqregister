@@ -89,12 +89,21 @@
   font-weight: bold;
 }
 
-.fin-chart-card {
+/* .fin-chart-card {
   background: #fff;
   padding: 30px 20px;
   border-radius: 28px;
   box-shadow: 0 2px 10px rgba(0,0,0,0.04);
   height: 470px;
+} */
+.fin-chart-card{
+background: #fff;
+    padding: 30px 20px;
+    border-radius: 28px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    height: 470px;
+    width: 61%;
+    margin: 20px auto;
 }
 .fin-summary-text{
   display: flex;
