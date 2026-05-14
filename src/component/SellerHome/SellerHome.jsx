@@ -43,17 +43,17 @@ export default function SellerHome() {
 
   fetchData();
 }, [token]);
-  // useEffect(() => {
-  //   if (banners.length === 0) return;
+   useEffect(() => {
+    if (banners.length === 0) return;
 
-  //   const interval = setInterval(() => {
-  //     setCurrentBanner((prev) =>
-  //       prev === banners.length - 1 ? 0 : prev + 1
-  //     );
-  //   }, 4000);
+    const interval = setInterval(() => {
+     setCurrentBanner((prev) =>
+        prev === banners.length - 1 ? 0 : prev + 1
+       );
+     }, 4000);
 
-  //   return () => clearInterval(interval);
-  // }, [banners]);
+    return () => clearInterval(interval);
+  }, [banners]);
 
   /* =============== GET HOME DATA =============== */
 //   useEffect(() => {
@@ -107,14 +107,15 @@ export default function SellerHome() {
 //     </div>
 //   );
 // }
-{loading && (
-  <div className="page-loader-overlay">
-    <div className="loader-circle mb-3"></div>
-    <h6>جاري تحميل الصفحة...</h6>
-  </div>
-)}
 
-
+if (loading) {
+  return (
+    <div className="page-loader-overlay">
+      <div className="loader-circle mb-3"></div>
+      <h6>جاري تحميل الصفحة...</h6>
+    </div>
+  );
+}
   return (
     <div className="mystorepage m-0">
 
@@ -128,9 +129,9 @@ export default function SellerHome() {
           />
         )}
 
-        <div className="banner-overlay"></div>
+        {/* <div className="banner-overlay"></div> */}
 
-        <div className="banner-text">
+        {/* <div className="banner-text">
           <h1 className="main-title text-anim right">
             مرحباً بكم في طوق نجاة
           </h1>
@@ -142,7 +143,7 @@ export default function SellerHome() {
           <h4 className="text-anim bottom">
             يسعدنا تصفحك موقعنا
           </h4>
-        </div>
+        </div> */}
       </div>
 
       {/* =============== SERVICES =============== */}

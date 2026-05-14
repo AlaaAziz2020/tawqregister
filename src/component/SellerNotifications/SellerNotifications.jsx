@@ -35,7 +35,7 @@ export default function SellerNotifications() {
         }
       );
 
-      console.log("✅ NOTIFICATIONS RESPONSE:", res.data);
+      console.log(" NOTIFICATIONS RESPONSE:", res.data);
 
       setNotifications(res.data.data || []);
     } catch (err) {
@@ -49,7 +49,7 @@ export default function SellerNotifications() {
     const token = localStorage.getItem("token");
 
     if (!token) {
-      console.log("❌ مفيش token");
+console.log("❌ User not authenticated");
       return;
     }
 

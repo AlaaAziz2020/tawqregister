@@ -1,7 +1,10 @@
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import "../SellerUppernav/SellerUppernav.css";
 import logo from "../../assets/logo.png";
 import { useNavigate } from "react-router-dom";
+import SellerServicesUrl from "../../SellerServicesUrl";
+import { BaseUrl } from "../../App";
+import axios from "axios";
 
 export default function SellerUppernav() {
   const [showLogout, setShowLogout] = useState(false);
@@ -29,7 +32,48 @@ export default function SellerUppernav() {
     localStorage.removeItem("user");
     navigate("/login");
   };
+async function getNotificationCount() {
+  const token = localStorage.getItem("token");
 
+  //  if (!token) return;
+if (!token) {
+  setNotificationCount(0);
+  return;
+}
+  try {
+    const res = await axios.get(
+      BaseUrl + SellerServicesUrl.GetSellerCountNotification,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    console.log("🔔 SELLER COUNT:", res.data);
+
+    setNotificationCount(
+      res.data?.data?.unread_count || 0
+    );
+
+  } catch (err) {
+    console.log(
+      "❌ SELLER COUNT ERROR:",
+      err.response?.data || err.message
+    );
+  }
+}
+useEffect(() => {
+  getNotificationCount();
+
+  const handler = () => getNotificationCount();
+
+  window.addEventListener("notificationUpdated", handler);
+
+  return () => {
+    window.removeEventListener("notificationUpdated", handler);
+  };
+}, []);
   return (
     <>
       <div className="sellertn-uppernav">

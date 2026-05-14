@@ -162,7 +162,7 @@ async function getNotificationCount() {
     console.log("🔔 SELLER COUNT:", res.data);
 
     setNotificationCount(
-      res.data?.data?.count || 0
+      res.data?.data?.unread_count || 0
     );
 
   } catch (err) {

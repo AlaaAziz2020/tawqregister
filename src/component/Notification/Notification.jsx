@@ -61,7 +61,7 @@ console.log("❌ User not authenticated");
         }
       );
 
-      console.log("✅ COUNT RESPONSE:", res.data);
+      console.log(" COUNT RESPONSE:", res.data);
 
       setCount(res.data?.data?.unread_count || 0);
     } catch (err) {
