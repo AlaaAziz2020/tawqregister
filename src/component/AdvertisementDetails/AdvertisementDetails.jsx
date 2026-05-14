@@ -27,7 +27,7 @@ const [loading, setLoading] = useState(true);
 const navigate = useNavigate()
 
 const [showDeleteModal, setShowDeleteModal] = useState(false);
-
+const token = localStorage.getItem("token");
   // Fetch product by ID
 useEffect(() => {
   const token = localStorage.getItem("token");
@@ -284,9 +284,8 @@ const isOutOfStock =
        
       </div> */}
 
-      <div className="ads-actions">
   {/* <button className="edit-ad-btn" onClick={() =>(`/editad/${id}`)}> */}
-    <button
+    {/* <button
   className="edit-ad-btn"
   onClick={() => navigate(`/editad/${id}`)}
 >
@@ -302,9 +301,55 @@ const isOutOfStock =
 
 >   حذف
     <i className="fa fa-trash"></i>
-  </button>
-</div>
+  </button> */}
+  {/* {token && (
+  <div className="ads-actions">
 
+    <button
+      className="edit-ad-btn"
+      onClick={() => navigate(`/editad/${id}`)}
+    >
+      تعديل
+      <i className="fa fa-pencil"></i>
+    </button>
+
+    <button
+      className="delete-ad-btn"
+      onClick={() => {
+        console.log("OPEN MODAL");
+        setShowDeleteModal(true);
+      }}
+    >
+      حذف
+      <i className="fa fa-trash"></i>
+    </button>
+
+  </div>
+)} */}
+{token && (
+  <div className="ads-actions">
+
+    <button
+      className="edit-ad-btn"
+      onClick={() => navigate(`/editad/${id}`)}
+    >
+      تعديل
+      <i className="fa fa-pencil"></i>
+    </button>
+
+    <button
+      className="delete-ad-btn"
+      onClick={() => {
+        console.log("OPEN MODAL");
+        setShowDeleteModal(true);
+      }}
+    >
+      حذف
+      <i className="fa fa-trash"></i>
+    </button>
+
+  </div>
+)}
       {/* ===== STORE CARD ===== */}
       <div className="product-bottom-box mt-5 mb-5">
         <div className="seller-box mt-4">
