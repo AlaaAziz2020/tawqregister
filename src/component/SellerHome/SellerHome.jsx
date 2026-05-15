@@ -21,7 +21,7 @@ export default function SellerHome() {
 
   /* =============== SLIDER EFFECT =============== */
   useEffect(() => {
-  setTimeout(() => setAnimate(true), 150);
+  setTimeout(() => setAnimate(true), 50);
 
   if (!token) {
     setLoading(false);
@@ -37,11 +37,40 @@ export default function SellerHome() {
     } catch (err) {
       console.error("Seller Home Error:", err);
     } finally {
+      setTimeout(() => {
+        setLoading(false);
+      }, 300);
+    }
+  };
+
+  fetchData();
+}, [token]);
+useEffect(() => {
+  const timer = setTimeout(() => setAnimate(true), 50);
+
+  if (!token) {
+    setLoading(false);
+    return;
+  }
+
+  const fetchData = async () => {
+    setLoading(true);
+
+    try {
+      const data = await fetchSellerHomeData(token);
+
+      setBanners(data.banners || []);
+      setToqProducts(data.products || []);
+    } catch (err) {
+      console.error("Seller Home Error:", err);
+    } finally {
       setLoading(false);
     }
   };
 
   fetchData();
+
+  return () => clearTimeout(timer);
 }, [token]);
    useEffect(() => {
     if (banners.length === 0) return;
