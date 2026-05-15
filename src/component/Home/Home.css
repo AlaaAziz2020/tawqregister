@@ -951,7 +951,7 @@
 /* Responsive: Screens from 320px to 480px */
 @media (min-width: 320px) and (max-width: 480px) {
   .hero-container {
-    min-height: 55vh; /* Smaller hero section height */
+    min-height: 24vh; /* Smaller hero section height */
   }
 
   .hero-heading {
