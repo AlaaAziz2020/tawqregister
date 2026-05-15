@@ -267,11 +267,11 @@ try {
             <img src={marketingimg} alt="" />
             <span className="px-2">التسويق</span>
           </Link>
-                          <Link to="/bankaccount" className=" side-btn2 text-dark text-decoration-none" style={{width:"98%"}}>
+                          {/* <Link to="/bankaccount" className=" side-btn2 text-dark text-decoration-none" style={{width:"98%"}}>
                                      <img className='ps-3' src={accountimg} alt="Bank" style={{ width: "14%",
              marginRight: "2%"}} />
                                                  الحساب البنكي
-                                   </Link>
+                                   </Link> */}
           <Link to="/myaddvertisements" className="side-btn white">
             <img src={myadvertisements} alt="" />
             <span className="px-2">إعلاناتي</span>
