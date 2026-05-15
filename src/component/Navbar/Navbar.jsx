@@ -136,7 +136,13 @@ const sidebarLinks = [
     <FiUser className="nav-icon ms-2" />
     معلومات الحساب
   </NavLink>
+   <NavLink to="/productlist" className="tn-nav-link">
+    <FaGift className="nav-icon ms-2" />
+    عروض طوق النجاة
+  </NavLink>
 </Nav>
+  {/* { text: "عروض طوق النجاة", path: "/productlist", icon: <FaGift /> }, */}
+
 
           {/* HAMBURGER */}
           <button className="tn-nav-hamburger" onClick={toggleMenu}>
