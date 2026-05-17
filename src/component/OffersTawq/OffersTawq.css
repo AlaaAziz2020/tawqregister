@@ -212,7 +212,6 @@ width: 7%;
   direction: rtl;
 }
 
-/* الشبكة */
 .offerscustomer-categories-grid {
   display: grid;
     grid-template-columns: repeat(7, 1fr);
@@ -222,7 +221,6 @@ width: 7%;
   direction: rtl;
 }
 
-/* البوكس */
 .offerscustomer-category-box {
   background: linear-gradient(45deg, #ff9f4d, #ffb977);
   border-radius: 16px;

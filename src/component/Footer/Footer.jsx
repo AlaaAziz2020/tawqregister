@@ -74,20 +74,72 @@ export default function Footer() {
               <li><img src={location} className="icon" alt="" /> الرياض / السعودية</li>
               {/* <li className="footer-ph"><img src={phone} className="icon" alt="" /> +966 142 514 514</li> */}
                {/* <li><img src={phone} className="icon" alt="" /> 415415241669+</li> */}
+{/* <li className="footer-phone-row">
+  <img src={phone} className="icon" alt="" />
+  <span className="footer-phone-text">+966 50 833 6700</span>
+</li> */}
 <li className="footer-phone-row">
   <img src={phone} className="icon" alt="" />
-  <span className="footer-phone-text">+966 142 514 514</span>
+
+  <a
+    href="tel:+971547737352"
+    className="footer-phone-text text-white text-decoration-none"
+  >
+    +971547737352
+  </a>
 </li>
 
-              <li><img src={mail} className="icon" alt="" /> Toknaga@gmail.com</li>
+              <li><img src={mail} className="icon" alt="" /> 
+              Toknaga@gmail.com
+              </li>
             </ul>
 
-            <div className="social-icons">
+            {/* <div className="social-icons">
               <img src={Linkedin} alt="LinkedIn" />
-              <img src={Instagram} alt="Instagram" />
+              
+              <img src={Instagram} href="https://www.instagram.com/tok.alnaja?utm_source=qr&igsh=N3Mxa2dmY3RzcjRj" alt="Instagram" />
+              
+              <Link href="https://www.facebook.com/share/18nGuSYftF/">
               <img src={Facebook} alt="Facebook" />
+              </Link> 
+
               <img src={WhatsApp} alt="WhatsApp" />
-            </div>
+            </div> */}
+            <div className="social-icons">
+
+  <a
+    href="https://www.linkedin.com/"
+    target="_blank"
+    rel="noreferrer"
+  >
+    <img src={Linkedin} alt="LinkedIn" />
+  </a>
+
+  <a
+    href="https://www.instagram.com/tok.alnaja?utm_source=qr&igsh=N3Mxa2dmY3RzcjRj"
+    target="_blank"
+    rel="noreferrer"
+  >
+    <img src={Instagram} alt="Instagram" />
+  </a>
+
+  <a
+    href="https://www.facebook.com/share/18nGuSYftF/"
+    target="_blank"
+    rel="noreferrer"
+  >
+    <img src={Facebook} alt="Facebook" />
+  </a>
+
+  <a
+    href="https://wa.me/966508336700"
+    target="_blank"
+    rel="noreferrer"
+  >
+    <img src={WhatsApp} alt="WhatsApp" />
+  </a>
+
+</div>
           </div>
 
         </div>

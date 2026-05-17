@@ -8,7 +8,6 @@ import Slider from "../Slider/Slider";
 
 export default function Categories() {
   const navigate = useNavigate();
-  // const { t } = useTranslation();
 
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(false);

@@ -80,7 +80,7 @@
 }
 .hero-left::before {
   content: "";
-  position: absolute;
+  position: absolute;      
   inset: 0;
 
   background-image: inherit;

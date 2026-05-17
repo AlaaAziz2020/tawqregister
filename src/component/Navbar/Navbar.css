@@ -298,7 +298,9 @@
   padding: 12px 10px;
   color: #0c317a;
   cursor: pointer;
-  font-size: 12px;
+  /* font-size: 12px; */
+      font-size: 10px;
+
   border-radius: 6px;
   transition: background 0.2s;
 }

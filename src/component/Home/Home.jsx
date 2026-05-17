@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
-// import { useTranslation } from "react-i18next";
 
 import lock from "../../assets/lock-icon.png";
 import rateproduct from "../../assets/rateproduct.png";
@@ -18,7 +17,6 @@ import placeholder from "../../assets/placeholder.jpg";
 
 export default function Home() {
   const navigate = useNavigate();
-  // const { t } = useTranslation();
 
   const [banners, setBanners] = useState([]);
   const [products, setProducts] = useState([]);
@@ -363,7 +361,7 @@ style={{
     <Categories />
 
     <div className="container">
-      <div className="homeheader d-flex justify-content-between mb-2">
+      <div className="homeheader d-flex justify-content-between mb-3">
         <h3 className="fw-bold">
           عروض طوق نجاة
         </h3>
